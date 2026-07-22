@@ -1,8 +1,24 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ChevronDown, ArrowRight, Droplet, Zap } from 'lucide-react';
+import { Search, X, ChevronDown, ArrowRight, Droplet, Zap, Wrench, Settings, Wind } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
+
+const getCategoryIcon = (category) => {
+  switch (category) {
+    case 'pumps':
+      return <Droplet size={24} color="var(--color-primary)" />;
+    case 'pump-accessories':
+      return <Wrench size={24} color="var(--color-primary)" />;
+    case 'electrical-control-systems':
+      return <Settings size={24} color="var(--color-primary)" />;
+    case 'industrial-ventilation':
+      return <Wind size={24} color="var(--color-primary)" />;
+    case 'electric-motors':
+    default:
+      return <Zap size={24} color="var(--color-primary)" />;
+  }
+};
 import { SectionTitle, Badge, Modal } from '../../components/ui/index.jsx';
 import { products, productCategories } from '../../data/products';
 
@@ -118,11 +134,7 @@ export default function Products({ isSection }) {
                       background: 'var(--color-primary-light)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
-                      {product.category.includes('pump') || product.category.includes('mono') || product.category.includes('centrifugal') ? (
-                        <Droplet size={24} color="var(--color-primary)" />
-                      ) : (
-                        <Zap size={24} color="var(--color-primary)" />
-                      )}
+                      {getCategoryIcon(product.category)}
                     </div>
                     {product.badge && <Badge color={product.badgeColor}>{product.badge}</Badge>}
                   </div>

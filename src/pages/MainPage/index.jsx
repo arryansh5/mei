@@ -8,7 +8,7 @@ import Services from '../Services';
 import Blog from '../Blog';
 import Contact from '../Contact';
 
-const sections = ['home', 'about', 'products', 'services', 'blog', 'contact'];
+const sections = ['home', 'products', 'about', 'services', 'blog', 'contact'];
 
 const seoData = {
   home: {
@@ -118,21 +118,43 @@ export default function MainPage() {
   }, [location.hash, navigate]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', width: '100%', position: 'relative' }}>
       <SEO
         title={activeSEO.title}
         description={activeSEO.description}
         keywords={activeSEO.keywords}
       />
       
-      <div id="home" style={{ scrollMarginTop: '80px' }}>
+      {/* Fixed Full Page Background Video */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          objectFit: 'cover',
+          zIndex: -1,
+          opacity: 0.16,
+          pointerEvents: 'none',
+        }}
+      >
+        <source src="/hero-bg.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div id="home" style={{ scrollMarginTop: '0px' }}>
         <Home isSection={true} />
-      </div>
-      <div id="about" style={{ scrollMarginTop: '80px' }}>
-        <About isSection={true} />
       </div>
       <div id="products" style={{ scrollMarginTop: '80px' }}>
         <Products isSection={true} />
+      </div>
+      <div id="about" style={{ scrollMarginTop: '80px' }}>
+        <About isSection={true} />
       </div>
       <div id="services" style={{ scrollMarginTop: '80px' }}>
         <Services isSection={true} />

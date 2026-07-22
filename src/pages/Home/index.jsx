@@ -32,6 +32,89 @@ const brandImages = [
   '/xylem-logo-png_seeklogo-252498.png',
 ];
 
+const leftColumnBrands = [
+  { name: 'ABB', logo: '/abb-logo-png_seeklogo-1844.png' },
+  { name: 'BellGossett', logo: '/BellGossett.webp' },
+  { name: 'Crompton', logo: '/crompton-greaves7677.logowik.com-removebg-preview.png' },
+  { name: 'Flygt', logo: '/flygt-logo-png-transparent.png' },
+  { name: 'Grundfos', logo: '/Grundfos-logo.png' },
+  { name: 'Havells', logo: '/Havells_Logo.svg.png' },
+  { name: 'C.R.I.', logo: '/cri.png' }
+];
+
+const rightColumnBrands = [
+  { name: 'Kirloskar', logo: '/kirlosker.png' },
+  { name: 'KSB', logo: '/ksb_tech_pvt_ltd_logo-removebg-preview.png' },
+  { name: 'Lowara', logo: '/lowara-logo-png_seeklogo-85885.png' },
+  { name: 'SPX Flow', logo: '/spx-flow-logo-vector.png' },
+  { name: 'Wilo', logo: '/wilo-20132635.logowik.com-removebg-preview.png' },
+  { name: 'Xylem', logo: '/xylem-logo-png_seeklogo-252498.png' },
+  { name: 'Bharat Bijlee', logo: '/bharat-bijlee-electric-motor-business-abb-group-business-thumbnail.jpg' }
+];
+
+const leftColumnRepeated = [...leftColumnBrands, ...leftColumnBrands];
+const rightColumnRepeated = [...rightColumnBrands, ...rightColumnBrands];
+
+const thirdColumnBrands = [
+  { name: 'ABB', logo: '/abb-logo-png_seeklogo-1844.png' },
+  { name: 'Wilo', logo: '/wilo-20132635.logowik.com-removebg-preview.png' },
+  { name: 'Grundfos', logo: '/Grundfos-logo.png' },
+  { name: 'KSB', logo: '/ksb_tech_pvt_ltd_logo-removebg-preview.png' },
+  { name: 'Crompton', logo: '/crompton-greaves7677.logowik.com-removebg-preview.png' },
+  { name: 'SPX Flow', logo: '/spx-flow-logo-vector.png' },
+  { name: 'Havells', logo: '/Havells_Logo.svg.png' },
+];
+const thirdColumnRepeated = [...thirdColumnBrands, ...thirdColumnBrands];
+
+// Brand accent colors
+const brandColors = {
+  'ABB':           '#FF000F',
+  'BellGossett':   '#003087',
+  'Crompton':      '#E31837',
+  'Flygt':         '#1B3A6B',
+  'Grundfos':      '#002B5C',
+  'Havells':       '#E31837',
+  'C.R.I.':        '#00539B',
+  'Kirloskar':     '#C8102E',
+  'KSB':           '#003087',
+  'Lowara':        '#0072CE',
+  'SPX Flow':      '#005EB8',
+  'Wilo':          '#D50032',
+  'Xylem':         '#0096D6',
+  'Bharat Bijlee': '#003087',
+};
+
+const shouldScaleBrand = (logo) => {
+  return [
+    '/cri.png',
+    '/kirlosker.png',
+    '/flygt-logo-png-transparent.png',
+    '/BellGossett.webp',
+    '/bharat-bijlee-electric-motor-business-abb-group-business-thumbnail.jpg',
+    '/lowara-logo-png_seeklogo-85885.png'
+  ].includes(logo);
+};
+
+const getBrandPadding = (logo) => {
+  if (logo === '/bharat-bijlee-electric-motor-business-abb-group-business-thumbnail.jpg') {
+    return '0.2rem';
+  }
+  if (shouldScaleBrand(logo)) {
+    return '0.4rem';
+  }
+  return '1.6rem';
+};
+
+const getBrandImageSize = (logo) => {
+  if (logo === '/bharat-bijlee-electric-motor-business-abb-group-business-thumbnail.jpg') {
+    return '98%';
+  }
+  if (shouldScaleBrand(logo)) {
+    return '96%';
+  }
+  return '90%';
+};
+
 function InteractiveCircle({ images, altText }) {
   const containerRef = useRef(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -412,10 +495,9 @@ function useTypewriter(words, typingSpeed = 100, deletingSpeed = 50, pauseTime =
 
 export default function Home({ isSection }) {
   const [heroRef, heroVisible] = useReveal();
-  const [isHeaderHovered, setIsHeaderHovered] = useState(false);
   const [isBrandsHovered, setIsBrandsHovered] = useState(false);
 
-  // Motor slideshow state
+  // Motor slideshow state (used in bottom section)
   const motorImages = [
     '/61U9uB9gB5L-removebg-preview.png',
     '/images-removebg-preview.png',
@@ -431,7 +513,22 @@ export default function Home({ isSection }) {
     return () => clearInterval(timer);
   }, []);
 
-  const typewriterText = useTypewriter(["Sales", "Services", "Spares"]);
+  // Cycling words for the section heading
+  const cycleWords = ['Service', 'Spare', 'Sales'];
+  const [cycleIndex, setCycleIndex] = useState(0);
+  const [wordVisible, setWordVisible] = useState(true);
+  const [headingHovered, setHeadingHovered] = useState(false);
+  const [heroHeadingHovered, setHeroHeadingHovered] = useState(false);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordVisible(false);
+      setTimeout(() => {
+        setCycleIndex(prev => (prev + 1) % cycleWords.length);
+        setWordVisible(true);
+      }, 350);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <>
@@ -443,437 +540,346 @@ export default function Home({ isSection }) {
         />
       )}
 
-      {/* ─── HERO ───────────────────────────────────────────── */}
-      <section style={{
-        background: '#FFFFFF',
-        minHeight: '93vh',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
+      {/* ─── NEW HERO ───────────────────────────────────────────── */}
+      <section 
+        style={{
+          background: '#FFFFFF',
+          height: '100vh',
+          display: 'flex',
+          alignItems: 'stretch',
+          justifyContent: 'center',
+          position: 'relative',
+          overflow: 'hidden',
+          paddingTop: '68px',
+        }}
+      >
         {/* Animated grid background */}
-        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-          <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.75 }}>
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.8, pointerEvents: 'none', mixBlendMode: 'multiply' }}>
+          <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
             <defs>
-              <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#E2E8F0" strokeWidth="1"/>
+              <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#F1F5F9" strokeWidth="1"/>
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
+            <rect width="100%" height="100%" fill="url(#hero-grid)" />
           </svg>
-          {/* Gradient blob behind motor area */}
-          <div className="animate-blob" style={{
-            position: 'absolute', top: '5%', right: '-8%',
-            width: '650px', height: '550px',
-            background: 'radial-gradient(ellipse, rgba(0,102,255,0.1) 0%, transparent 70%)',
-          }} />
-          <div style={{
-            position: 'absolute', bottom: '0', left: '0',
-            width: '40%', height: '60%',
-            background: 'radial-gradient(ellipse at bottom left, rgba(0,170,255,0.06) 0%, transparent 65%)',
-          }} />
         </div>
 
-        {/* ── Category Strip (Inside Hero) ────────────────────── */}
-        <div className="mei-category-strip" style={{
-          padding: '1.5rem 0 0.5rem',
-          overflowX: 'auto',
-          whiteSpace: 'nowrap',
-          WebkitOverflowScrolling: 'touch',
-          width: '100%',
-          position: 'relative',
-          zIndex: 10
-        }}>
-          <div style={{
-            maxWidth: 1280,
-            margin: '0 auto',
-            padding: '0 2rem',
-            display: 'flex',
-            gap: '0.75rem',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}>
-            {productCategories.filter(c => c.id !== 'all').map((cat, idx) => {
-              const colors = ['#0066FF', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444', '#EC4899', '#14B8A6'];
-              const color = colors[idx % colors.length];
-              return (
-                <Link
-                  key={cat.id}
-                  to={`/?category=${cat.id}#products`}
-                  style={{
-                    padding: '0.35rem 1rem',
-                    borderRadius: '9999px',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    color: color,
-                    background: 'white',
-                    border: `1.5px solid ${color}`,
-                    textDecoration: 'none',
-                    transition: 'all 0.2s ease',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.boxShadow = `0 4px 12px ${color}30`;
-                    e.currentTarget.style.transform = 'translateY(-1px)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.boxShadow = 'none';
-                    e.currentTarget.style.transform = 'translateY(0)';
-                  }}
-                >
-                  {cat.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-        <style>{`
-          .mei-category-strip::-webkit-scrollbar {
-            height: 4px;
-          }
-          .mei-category-strip::-webkit-scrollbar-track {
-            background: transparent;
-          }
-          .mei-category-strip::-webkit-scrollbar-thumb {
-            background: #D1D5DB;
-            border-radius: 4px;
-          }
-        `}</style>
+        {/* Ambient lighting blobs */}
+        <div style={{
+          position: 'absolute', top: '10%', left: '15%',
+          width: '500px', height: '500px',
+          background: 'radial-gradient(circle, rgba(94, 82, 246, 0.05) 0%, transparent 70%)',
+          filter: 'blur(50px)',
+          pointerEvents: 'none',
+        }} />
 
-        {/* TWO-COLUMN HERO LAYOUT */}
-        <div
-          ref={heroRef}
-          className="hero-layout-container container-custom"
+        <div style={{
+          position: 'absolute', top: '20%', right: '10%',
+          width: '600px', height: '600px',
+          background: 'radial-gradient(circle, rgba(94, 82, 246, 0.04) 0%, rgba(56, 189, 248, 0.04) 50%, transparent 80%)',
+          filter: 'blur(60px)',
+          pointerEvents: 'none',
+        }} />
+
+        {/* Columns Layout Container */}
+        <div 
+          className="hero-columns-layout" 
           style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '4rem',
-            padding: '5rem 1.5rem 2rem',
             position: 'relative',
             zIndex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '2rem',
             width: '100%',
+            maxWidth: '100%',
+            padding: '0 8%',
+            height: '100%',
           }}
         >
-          {/* Left Column: Heading, Subtitle & CTAs */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="hero-content-left"
+          {/* Left Side: Columns Wrapper (2 vertical marquees side-by-side) */}
+          <div 
+            className="hero-left-columns"
             style={{
-              flex: 1,
               display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              textAlign: 'left',
-              maxWidth: '640px',
+              gap: '1.5rem',
+              width: '540px',
+              height: '100%',
+              overflow: 'hidden',
+              position: 'relative',
+              marginLeft: '4rem',
             }}
           >
-            <div
-              onMouseEnter={() => setIsHeaderHovered(true)}
-              onMouseLeave={() => setIsHeaderHovered(false)}
-              style={{ position: 'relative', width: '100%', marginBottom: '1.5rem', cursor: 'pointer' }}
-            >
-              {/* Normal Title (Black + Gradient) */}
-              <h1 style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2.5rem, 4.5vw, 4.2rem)',
-                fontWeight: 900,
-                lineHeight: 1.1,
-                letterSpacing: '-0.03em',
-                color: '#0A0A0A',
-                opacity: isHeaderHovered ? 0 : 1,
-                transition: 'opacity 0.4s ease-in-out',
-              }}>
-                Mahalaxmi<br />
-                <span className="bg-gradient-to-r from-[#0066FF] to-[#00AAFF] bg-clip-text text-transparent">
-                  Electrical Industry
-                </span>
-              </h1>
-
-              {/* Hovered Title (Electric Blue + Black) */}
-              <h1 style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2.5rem, 4.5vw, 4.2rem)',
-                fontWeight: 900,
-                lineHeight: 1.1,
-                letterSpacing: '-0.03em',
-                color: '#0066FF',
-                opacity: isHeaderHovered ? 1 : 0,
-                transition: 'opacity 0.4s ease-in-out',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-              }}>
-                Mahalaxmi<br />
-                <span style={{ color: '#0A0A0A' }}>
-                  Electrical Industry
-                </span>
-              </h1>
-            </div>
-
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-              <a href="#products" className="btn-primary">
-                Explore Products
-              </a>
-              <a href="#services" className="btn-outline">
-                Explore Services
-              </a>
-            </div>
-
-            {/* Trust Badges */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1.25rem',
-              marginTop: '3.5rem',
-              flexWrap: 'wrap',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Award size={18} style={{ color: 'var(--color-primary)' }} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-gray-600)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                  30+ Years Trust
-                </span>
-              </div>
-              <div style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: 'var(--color-gray-300)' }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Zap size={18} style={{ color: 'var(--color-primary)' }} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-gray-600)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                  IE3 Certified
-                </span>
-              </div>
-              <div style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: 'var(--color-gray-300)' }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <MapPin size={18} style={{ color: 'var(--color-primary)' }} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-gray-600)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                  Pan-India Delivery
-                </span>
-              </div>
-            </div>
-
-          </motion.div>
-
-          {/* Right Column: Hero Product & Brands Showcase */}
-          <div className="hero-center-motor" style={{ flexShrink: 0, width: 550, height: 550, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
-            <InnovativeBrandsShowcase brands={brandImages} />
-          </div>
-        </div>
-
-        {/* ROW 2: Sales, Services & Spares Layout */}
-        <div
-          className="brands-layout-container container-custom"
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '4rem',
-            padding: '2rem 1.5rem 6rem',
-            position: 'relative',
-            zIndex: 1,
-            width: '100%',
-          }}
-        >
-          {/* Bottom Left: Motor Image in Circular Frame */}
-          <div style={{ flexShrink: 0, width: 520, height: 520, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
+            {/* Column 1: Scrolling Up */}
+            <div 
+              className="hero-scroll-column-left"
               style={{
-                position: 'relative',
-                width: '450px',
-                height: '450px',
-                borderRadius: '50%',
-                background: 'white',
-                border: '1.5px solid rgba(0, 102, 255, 0.15)',
-                boxShadow: '0 20px 50px rgba(0, 102, 255, 0.08), inset 0 0 50px rgba(0,102,255,0.03)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                overflow: 'hidden'
+                width: '260px',
+                height: '100%',
+                overflow: 'hidden',
               }}
             >
-              {/* Background Grid Pattern inside circle */}
-              <div style={{ position: 'absolute', inset: 0, opacity: 0.4, zIndex: 0 }}>
-                <svg width="100%" height="100%">
-                  <defs>
-                    <pattern id="circle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0066FF" strokeWidth="0.5" opacity="0.3"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#circle-grid)" />
-                </svg>
+              <div 
+                className="scroll-column-up"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '2.2rem',
+                  animation: 'scroll-up 28s linear infinite',
+                }}
+              >
+                {leftColumnRepeated.map((item, idx) => (
+                  <div
+                    key={`${item.name}-left-${idx}`}
+                    style={{
+                      width: '240px',
+                      height: '180px',
+                      background: 'rgba(255, 255, 255, 0.18)',
+                      border: 'none',
+                      borderRadius: '16px',
+                      boxShadow: `0 4px 18px rgba(0,0,0,0.02), inset 0 2px 4px rgba(255, 255, 255, 0.35)`,
+                      backdropFilter: 'blur(12px)',
+                      WebkitBackdropFilter: 'blur(12px)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: getBrandPadding(item.logo),
+                      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <img
+                      src={item.logo}
+                      alt={`${item.name} logo`}
+                      style={{
+                        width: getBrandImageSize(item.logo),
+                        height: getBrandImageSize(item.logo),
+                        objectFit: 'contain',
+                        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                      }}
+                    />
+                  </div>
+                ))}
               </div>
+            </div>
 
-              {/* Decorative Concentric Rings */}
-              <div style={{ position: 'absolute', inset: '1rem', borderRadius: '50%', border: '1px solid rgba(0, 102, 255, 0.08)', zIndex: 0 }} />
-              <div style={{ position: 'absolute', inset: '3.5rem', borderRadius: '50%', border: '1px dashed rgba(0, 102, 255, 0.12)', zIndex: 0 }} />
-
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={currentMotorIndex}
-                  src={motorImages[currentMotorIndex]} 
-                  alt="Industrial Motor"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.5 }}
-                  style={{
-                    maxWidth: '88%',
-                    maxHeight: '88%',
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 25px 35px rgba(0,0,0,0.2))',
-                    position: 'relative',
-                    zIndex: 2,
-                    transform: 'translateY(10px)'
-                  }}
-                />
-              </AnimatePresence>
-            </motion.div>
+            {/* Column 2: Scrolling Down */}
+            <div 
+              className="hero-scroll-column-right"
+              style={{
+                width: '260px',
+                height: '100%',
+                overflow: 'hidden',
+              }}
+            >
+              <div 
+                className="scroll-column-down"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '2.2rem',
+                  animation: 'scroll-down 28s linear infinite',
+                }}
+              >
+                {rightColumnRepeated.map((item, idx) => (
+                  <div
+                    key={`${item.name}-right-${idx}`}
+                    style={{
+                      width: '240px',
+                      height: '180px',
+                      background: 'rgba(255, 255, 255, 0.18)',
+                      border: 'none',
+                      borderRadius: '16px',
+                      boxShadow: `0 4px 18px rgba(0,0,0,0.02), inset 0 2px 4px rgba(255, 255, 255, 0.35)`,
+                      backdropFilter: 'blur(12px)',
+                      WebkitBackdropFilter: 'blur(12px)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      padding: getBrandPadding(item.logo),
+                      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <img
+                      src={item.logo}
+                      alt={`${item.name} logo`}
+                      style={{
+                        width: getBrandImageSize(item.logo),
+                        height: getBrandImageSize(item.logo),
+                        objectFit: 'contain',
+                        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Bottom Right: Text */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          {/* Middle Vertical Divider Line */}
+          <div 
+            className="hero-vertical-divider"
+            style={{
+              width: '1px',
+              height: '60%',
+              background: 'linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.06) 15%, rgba(0, 0, 0, 0.06) 85%, transparent)',
+              marginLeft: '4rem',
+            }} 
+          />
+
+          {/* Right Side: Center/Right Text Area */}
+          <div 
+            className="hero-right-content"
             style={{
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'flex-start',
+              justifyContent: 'center',
+              maxWidth: '550px',
               textAlign: 'left',
-              maxWidth: '540px',
+              paddingLeft: '4rem',
             }}
           >
             <style>{`
-              @keyframes blink-cursor {
+              @keyframes hero-blink {
                 0%, 100% { border-color: transparent; }
-                50% { border-color: #0066FF; }
+                50% { border-color: #3F33D7; }
+              }
+              .hero-cursor {
+                display: inline-block;
+                height: 0.85em;
+                border-right: 6px solid #3F33D7;
+                animation: hero-blink 0.8s step-end infinite;
+                margin-left: 4px;
+              }
+              @keyframes scroll-up {
+                0% { transform: translateY(0); }
+                100% { transform: translateY(-50%); }
+              }
+              @keyframes scroll-down {
+                0% { transform: translateY(-50%); }
+                100% { transform: translateY(0); }
+              }
+              @media (max-width: 992px) {
+                .hero-left-columns, .hero-vertical-divider {
+                  display: none !important;
+                }
+                .hero-right-content {
+                  max-width: 100% !important;
+                  align-items: center !important;
+                  text-align: center !important;
+                  padding: 0 1rem !important;
+                }
               }
             `}</style>
-            <div
-              onMouseEnter={() => setIsBrandsHovered(true)}
-              onMouseLeave={() => setIsBrandsHovered(false)}
-              style={{ position: 'relative', width: '100%', marginBottom: '1.5rem', cursor: 'pointer' }}
-            >
-              {/* Normal Title */}
-              <h2 style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2rem, 3.5vw, 3.2rem)',
-                fontWeight: 900,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-                color: '#0A0A0A',
-                opacity: isBrandsHovered ? 0 : 1,
-                transition: 'opacity 0.4s ease-in-out',
-                display: 'flex',
-                alignItems: 'center'
-              }}>
-                We Provide{' '}
-                <span className="bg-gradient-to-r from-[#0066FF] to-[#00AAFF] bg-clip-text text-transparent" style={{ marginLeft: '12px' }}>
-                  {typewriterText}
-                </span>
-                <span style={{ 
-                  display: 'inline-block',
-                  height: '1em',
-                  borderRight: '4px solid #0066FF',
-                  animation: 'blink-cursor 1s step-end infinite',
-                  marginLeft: '4px'
-                }}></span>
-              </h2>
+            
 
-              {/* Hovered Title */}
-              <h2 style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2rem, 3.5vw, 3.2rem)',
-                fontWeight: 900,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-                color: '#0066FF',
-                opacity: isBrandsHovered ? 1 : 0,
-                transition: 'opacity 0.4s ease-in-out',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-                display: 'flex',
-                alignItems: 'center'
-              }}>
-                We Provide{' '}
-                <span style={{ color: '#0A0A0A', marginLeft: '12px' }}>
-                  {typewriterText}
+
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', marginBottom: '1.8rem' }}>
+              <motion.h1
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                onMouseEnter={() => setHeroHeadingHovered(true)}
+                onMouseLeave={() => setHeroHeadingHovered(false)}
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: 'clamp(3rem, 7.5vw, 6.5rem)',
+                  fontWeight: 900,
+                  lineHeight: 1.0,
+                  letterSpacing: '-0.04em',
+                  marginBottom: '0.5rem',
+                  userSelect: 'none',
+                  cursor: 'default',
+                  transform: heroHeadingHovered ? 'translateY(-3px)' : 'translateY(0)',
+                  transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                }}
+              >
+                <span style={{
+                  color: heroHeadingHovered ? 'var(--color-primary)' : '#0F172A',
+                  transition: 'color 0.3s ease',
+                }}>
+                  Mahalaxmi Electrical{' '}
                 </span>
-                <span style={{ 
-                  display: 'inline-block',
-                  height: '1em',
-                  borderRight: '4px solid #0A0A0A',
-                  animation: 'blink-cursor 1s step-end infinite',
-                  marginLeft: '4px'
-                }}></span>
-              </h2>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <div style={{ background: 'rgba(0, 102, 255, 0.1)', color: '#0066FF', padding: '0.6rem', borderRadius: '50%' }}>
-                  <ShoppingCart size={20} />
-                </div>
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '1.1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>New Equipment Sales</h4>
-                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.95rem', lineHeight: 1.5 }}>Delivering high-quality, energy-efficient industrial motors and pumps tailored to your operational needs.</p>
-                </div>
-              </div>
+                <span style={{
+                  color: heroHeadingHovered ? '#0F172A' : 'var(--color-primary)',
+                  transition: 'color 0.3s ease',
+                }}>
+                  Industry
+                </span>
+              </motion.h1>
               
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10B981', padding: '0.6rem', borderRadius: '50%' }}>
-                  <Wrench size={20} />
-                </div>
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '1.1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>Expert Services & Repairs</h4>
-                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.95rem', lineHeight: 1.5 }}>Providing professional maintenance, rewinding, and repair services to keep your machinery running seamlessly.</p>
-                </div>
-              </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <div style={{ background: 'rgba(245, 158, 11, 0.1)', color: '#F59E0B', padding: '0.6rem', borderRadius: '50%' }}>
-                  <Settings size={20} />
-                </div>
-                <div>
-                  <h4 style={{ fontWeight: 700, fontSize: '1.1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>Genuine Spare Parts</h4>
-                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.95rem', lineHeight: 1.5 }}>Supplying authentic and durable spares to ensure the longevity and reliability of your equipment.</p>
-                </div>
-              </div>
             </div>
-            <a href="#services" className="btn-primary" style={{ padding: '0.75rem 2rem' }}>
-              Explore Services
-            </a>
-          </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              style={{
+                fontSize: 'clamp(0.95rem, 1.2vw, 1.1rem)',
+                color: '#475569',
+                lineHeight: '1.6',
+                marginBottom: '2.5rem',
+                maxWidth: '480px',
+                fontFamily: 'var(--font-sans)',
+              }}
+            >
+              Delivering world-class sales, expert repair services, and authentic spares for top industrial pump and motor brands across industries.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <a
+                href="#products"
+                style={{
+                  borderRadius: '9999px',
+                  padding: '0.85rem 2.5rem',
+                  color: '#FFFFFF',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  background: '#3F33D7',
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  boxShadow: '0 4px 20px rgba(63, 51, 215, 0.25)',
+                  display: 'inline-block',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#201594';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 10px 25px rgba(63, 51, 215, 0.4)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#3F33D7';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 4px 20px rgba(63, 51, 215, 0.25)';
+                }}
+              >
+                Explore Products
+              </a>
+            </motion.div>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
         <div 
           onClick={() => {
-            const aboutSection = document.getElementById('about');
-            if (aboutSection) {
-              aboutSection.scrollIntoView({ behavior: 'smooth' });
+            const overviewSection = document.getElementById('services-overview');
+            if (overviewSection) {
+              overviewSection.scrollIntoView({ behavior: 'smooth' });
             }
           }}
           style={{
             position: 'absolute',
-            bottom: '4rem',
+            bottom: '2.5rem',
             left: '50%',
             transform: 'translateX(-50%)',
             display: 'flex',
@@ -882,16 +888,16 @@ export default function Home({ isSection }) {
             gap: '0.4rem',
             cursor: 'pointer',
             zIndex: 10,
-            opacity: 0.7,
+            opacity: 0.8,
             transition: 'opacity 0.3s ease',
           }}
           onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.8'; }}
         >
           <span style={{
             fontSize: '0.68rem',
             fontWeight: 600,
-            color: 'var(--color-gray-500)',
+            color: '#475569',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             userSelect: 'none',
@@ -905,7 +911,7 @@ export default function Home({ isSection }) {
               width: '20px',
               height: '32px',
               borderRadius: '10px',
-              border: '1.5px solid var(--color-gray-400)',
+              border: '1.5px solid rgba(0,0,0,0.25)',
               display: 'flex',
               justifyContent: 'center',
               paddingTop: '5px',
@@ -914,46 +920,238 @@ export default function Home({ isSection }) {
             <div style={{
               width: '3px',
               height: '7px',
-              backgroundColor: 'var(--color-primary)',
+              backgroundColor: '#3F33D7',
               borderRadius: '1.5px',
             }} />
           </motion.div>
         </div>
+      </section>
 
+      {/* ─── ROW 2 SECTION (SPLIT TO WHITE BACKGROUND) ───────────────── */}
+      <section
+        id="services-overview"
+        style={{
+          background: '#FFFFFF',
+          padding: '5rem 0 0 0',
+          position: 'relative',
+          overflow: 'hidden',
+          borderBottom: '1px solid #F3F4F6'
+        }}
+      >
+        <div
+          ref={heroRef}
+          className="brands-layout-container container-custom"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '4rem',
+            position: 'relative',
+            zIndex: 1,
+            width: '100%',
+          }}
+        >
+          {/* Top: Text & Services */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            style={{
+              width: '100%',
+              maxWidth: '800px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <h2
+              onMouseEnter={() => setHeadingHovered(true)}
+              onMouseLeave={() => setHeadingHovered(false)}
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
+                fontWeight: 900,
+                lineHeight: 1.05,
+                letterSpacing: '-0.03em',
+                marginBottom: '1.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '18px',
+                flexWrap: 'wrap',
+                cursor: 'default',
+                transform: headingHovered ? 'translateY(-3px)' : 'translateY(0)',
+                transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+              }}
+            >
+              <span style={{
+                color: headingHovered ? 'var(--color-primary)' : '#0A0A0A',
+                transition: 'color 0.3s ease',
+              }}>
+                We Provide
+              </span>
+              <span
+                style={{
+                  background: headingHovered
+                    ? 'none'
+                    : 'linear-gradient(135deg, #0066FF, #00AAFF)',
+                  WebkitBackgroundClip: headingHovered ? 'unset' : 'text',
+                  WebkitTextFillColor: headingHovered ? '#0A0A0A' : 'transparent',
+                  backgroundClip: headingHovered ? 'unset' : 'text',
+                  color: headingHovered ? '#0A0A0A' : 'transparent',
+                  opacity: wordVisible ? 1 : 0,
+                  transform: wordVisible ? 'translateY(0)' : 'translateY(-8px)',
+                  transition: 'opacity 0.35s ease, transform 0.35s ease, color 0.3s ease, -webkit-text-fill-color 0.3s ease',
+                  display: 'inline-block',
+                  minWidth: '140px',
+                  textAlign: 'left',
+                }}
+              >
+                {cycleWords[cycleIndex]}
+              </span>
+            </h2>
 
-        {/* Mobile responsive */}
+            <div style={{ display: 'flex', gap: '2.5rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', maxWidth: '220px', textAlign: 'left' }}>
+                <div style={{ background: 'rgba(0,102,255,0.1)', color: '#0066FF', padding: '0.6rem', borderRadius: '50%', flexShrink: 0 }}>
+                  <ShoppingCart size={20} />
+                </div>
+                <div>
+                  <h4 style={{ fontWeight: 700, fontSize: '1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>Sales</h4>
+                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.875rem', lineHeight: 1.5 }}>Dealing in all types of brands — ABB, Grundfos, Kirloskar, KSB, Wilo, Crompton & more.</p>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', maxWidth: '220px', textAlign: 'left' }}>
+                <div style={{ background: 'rgba(16,185,129,0.1)', color: '#10B981', padding: '0.6rem', borderRadius: '50%', flexShrink: 0 }}>
+                  <Wrench size={20} />
+                </div>
+                <div>
+                  <h4 style={{ fontWeight: 700, fontSize: '1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>Service & Repair</h4>
+                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.875rem', lineHeight: 1.5 }}>Motor rewinding, pump repair, on-site maintenance & 24/7 emergency breakdown support.</p>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', maxWidth: '220px', textAlign: 'left' }}>
+                <div style={{ background: 'rgba(245,158,11,0.1)', color: '#F59E0B', padding: '0.6rem', borderRadius: '50%', flexShrink: 0 }}>
+                  <Settings size={20} />
+                </div>
+                <div>
+                  <h4 style={{ fontWeight: 700, fontSize: '1rem', color: '#0A0A0A', marginBottom: '0.2rem' }}>Spare Parts</h4>
+                  <p style={{ color: 'var(--color-gray-500)', fontSize: '0.875rem', lineHeight: 1.5 }}>Genuine spare parts for motors & pumps — bearings, capacitors, impellers, seals & more.</p>
+                </div>
+              </div>
+            </div>
+            <a href="#services" className="btn-primary" style={{ padding: '0.75rem 2rem' }}>Explore Services</a>
+          </motion.div>
+
+          {/* Bottom: Full-width 3-Column Brand Marquee */}
+          <div style={{
+            width: '100vw',
+            marginLeft: 'calc(-50vw + 50%)',
+            height: '400px',
+            display: 'flex',
+            gap: '1.5rem',
+            overflow: 'hidden',
+            position: 'relative',
+            maskImage: 'linear-gradient(to bottom, transparent, white 6%, white 94%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to bottom, transparent, white 6%, white 94%, transparent)',
+            padding: '0 1.5rem',
+          }}>
+            {/* Col A — scroll up */}
+            <div style={{ width: '260px', height: '100%', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', animation: 'scroll-up 26s linear infinite' }}>
+                {leftColumnRepeated.map((item, idx) => (
+                  <div key={`svc-left-${idx}`} style={{
+                    width: '240px', height: '170px',
+                    background: 'rgba(255, 255, 255, 0.18)',
+                    border: 'none',
+                    borderRadius: '16px',
+                    boxShadow: `0 4px 18px rgba(0,0,0,0.02), inset 0 2px 4px rgba(255, 255, 255, 0.35)`,
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    padding: getBrandPadding(item.logo), flexShrink: 0,
+                    transition: 'box-shadow 0.3s ease',
+                  }}>
+                    <img src={item.logo} alt={item.name} style={{ width: getBrandImageSize(item.logo), height: getBrandImageSize(item.logo), objectFit: 'contain' }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Col B — scroll down */}
+            <div style={{ width: '260px', height: '100%', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', animation: 'scroll-down 30s linear infinite' }}>
+                {rightColumnRepeated.map((item, idx) => (
+                  <div key={`svc-right-${idx}`} style={{
+                    width: '240px', height: '170px',
+                    background: 'rgba(255, 255, 255, 0.18)',
+                    border: 'none',
+                    borderRadius: '16px',
+                    boxShadow: `0 4px 18px rgba(0,0,0,0.02), inset 0 2px 4px rgba(255, 255, 255, 0.35)`,
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    padding: getBrandPadding(item.logo), flexShrink: 0,
+                    transition: 'box-shadow 0.3s ease',
+                  }}>
+                    <img src={item.logo} alt={item.name} style={{ width: getBrandImageSize(item.logo), height: getBrandImageSize(item.logo), objectFit: 'contain' }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* Col C — scroll up (slower) */}
+            <div style={{ width: '260px', height: '100%', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', animation: 'scroll-up 22s linear infinite' }}>
+                {thirdColumnRepeated.map((item, idx) => (
+                  <div key={`svc-third-${idx}`} style={{
+                    width: '240px', height: '170px',
+                    background: 'rgba(255, 255, 255, 0.18)',
+                    border: 'none',
+                    borderRadius: '16px',
+                    boxShadow: `0 4px 18px rgba(0,0,0,0.02), inset 0 2px 4px rgba(255, 255, 255, 0.35)`,
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    padding: getBrandPadding(item.logo), flexShrink: 0,
+                    transition: 'box-shadow 0.3s ease',
+                  }}>
+                    <img src={item.logo} alt={item.name} style={{ width: getBrandImageSize(item.logo), height: getBrandImageSize(item.logo), objectFit: 'contain' }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Mobile responsive styles */}
         <style>{`
           @media (max-width: 992px) {
-            .hero-layout-container, .brands-layout-container {
+            .brands-layout-container {
               flex-direction: column !important;
               gap: 3rem !important;
               padding: 4rem 1.5rem 2rem !important;
               text-align: center !important;
             }
-            .brands-layout-container {
-               padding: 2rem 1.5rem 5rem !important;
-            }
-            .hero-content-left {
-              align-items: center !important;
-              text-align: center !important;
-              max-width: 100% !important;
-            }
-            .hero-content-left h1 {
-              font-size: clamp(2.2rem, 8vw, 3.2rem) !important;
-              margin-bottom: 1.2rem !important;
-            }
-            .hero-content-left p {
-              max-width: 100% !important;
-              margin-bottom: 2rem !important;
-            }
-            .hero-content-left div {
-              justify-content: center !important;
-            }
-            .hero-center-motor {
+            .brands-layout-container > div {
               width: 100% !important;
               max-width: 440px !important;
               height: auto !important;
               aspect-ratio: 1 / 1 !important;
+            }
+            .brands-layout-container > div:last-child {
+              align-items: center !important;
+              text-align: center !important;
+            }
+          }
+          @media (max-width: 768px) {
+            .floating-brand-chip-Havells, .floating-brand-chip-Wilo, .floating-brand-chip-KSB {
+              display: none !important;
+            }
+            .floating-brand-chip {
+              transform: scale(0.7) !important;
             }
           }
         `}</style>

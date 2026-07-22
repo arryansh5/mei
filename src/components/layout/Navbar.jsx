@@ -4,12 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageSquare } from 'lucide-react';
 
 const navLinks = [
-  { path: '/#home', label: 'Home', hash: '#home' },
-  { path: '/#about', label: 'About', hash: '#about' },
+  { path: '/#home',     label: 'Home',     hash: '#home' },
   { path: '/#products', label: 'Products', hash: '#products' },
+  { path: '/#about',    label: 'About',    hash: '#about' },
   { path: '/#services', label: 'Services', hash: '#services' },
-  { path: '/#blog', label: 'Blog', hash: '#blog' },
-  { path: '/#contact', label: 'Contact', hash: '#contact' },
+  { path: '/#blog',     label: 'Blog',     hash: '#blog' },
+  { path: '/#contact',  label: 'Contact',  hash: '#contact' },
 ];
 
 export default function Navbar() {
@@ -18,16 +18,14 @@ export default function Navbar() {
   const location = useLocation();
 
   React.useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  React.useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
+  React.useEffect(() => { setIsOpen(false); }, [location]);
 
-  // Close mobile menu when resizing to desktop
   React.useEffect(() => {
     const handleResize = () => { if (window.innerWidth >= 900) setIsOpen(false); };
     window.addEventListener('resize', handleResize);
@@ -38,39 +36,42 @@ export default function Navbar() {
     <>
       <nav
         style={{
-          position: 'sticky',
+          position: 'fixed',
           top: 0,
+          left: 0,
+          right: 0,
           zIndex: 1000,
-          background: 'white',
-          borderBottom: scrolled ? '1px solid #EBEBEB' : '1px solid transparent',
-          boxShadow: scrolled ? '0 2px 16px rgba(0,0,0,0.06)' : 'none',
-          transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
+          background: scrolled
+            ? 'rgba(53, 49, 210, 0.92)'
+            : 'transparent',
+          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(255,255,255,0.1)' : 'none',
+          transition: 'background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease',
         }}
       >
         <div
           style={{
             maxWidth: 1280,
             margin: '0 auto',
-            padding: '0 2rem',
+            padding: '0 2.5rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            height: '68px',
+            height: '72px',
           }}
         >
           {/* ── Logo ─────────────────────────────────────── */}
-          <Link
-            to="/"
-            style={{ textDecoration: 'none', flexShrink: 0 }}
-          >
+          <Link to="/" style={{ textDecoration: 'none', flexShrink: 0 }}>
             <span
               style={{
                 fontFamily: 'var(--font-heading)',
-                fontWeight: 900,
-                fontSize: '1.35rem',
-                color: '#0A0A0A',
-                letterSpacing: '-0.02em',
+                fontWeight: 800,
+                fontSize: '1.5rem',
+                color: scrolled ? '#FFFFFF' : '#0F172A',
+                letterSpacing: '-0.03em',
                 lineHeight: 1,
+                transition: 'color 0.3s ease',
               }}
             >
               MEI
@@ -83,7 +84,7 @@ export default function Navbar() {
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '0.15rem',
+              gap: '0.25rem',
               marginLeft: 'auto',
               marginRight: '0',
             }}
@@ -91,20 +92,25 @@ export default function Navbar() {
             {navLinks.map(({ path, label, hash }) => {
               const currentHash = location.hash || '#home';
               const active = location.pathname === '/' && hash === currentHash;
+              const linkColor = scrolled
+                ? (active ? '#FFFFFF' : 'rgba(255,255,255,0.72)')
+                : (active ? '#5552FF' : '#475569');
+              const linkBg = scrolled
+                ? (active ? 'rgba(255,255,255,0.12)' : 'transparent')
+                : (active ? 'rgba(85,82,255,0.08)' : 'transparent');
+
               return (
                 <Link
                   key={path}
                   to={path}
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.2rem',
-                    padding: '0.45rem 0.85rem',
+                    padding: '0.45rem 1rem',
                     borderRadius: '6px',
                     fontSize: '0.875rem',
                     fontWeight: active ? 700 : 500,
-                    color: active ? '#0066FF' : '#1A1A1A',
-                    background: 'transparent',
+                    letterSpacing: '0.04em',
+                    color: linkColor,
+                    background: linkBg,
                     textDecoration: 'none',
                     whiteSpace: 'nowrap',
                     transition: 'color 0.18s ease, background 0.18s ease',
@@ -112,19 +118,18 @@ export default function Navbar() {
                   }}
                   onMouseEnter={e => {
                     if (!active) {
-                      e.currentTarget.style.color = '#0066FF';
-                      e.currentTarget.style.background = '#F0F5FF';
+                      e.currentTarget.style.color = scrolled ? '#FFFFFF' : '#5552FF';
+                      e.currentTarget.style.background = scrolled ? 'rgba(255,255,255,0.1)' : 'rgba(85,82,255,0.08)';
                     }
                   }}
                   onMouseLeave={e => {
                     if (!active) {
-                      e.currentTarget.style.color = '#1A1A1A';
+                      e.currentTarget.style.color = scrolled ? 'rgba(255,255,255,0.72)' : '#475569';
                       e.currentTarget.style.background = 'transparent';
                     }
                   }}
                 >
                   {label}
-                  {/* Active underline dot */}
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
@@ -136,7 +141,7 @@ export default function Navbar() {
                         width: 4,
                         height: 4,
                         borderRadius: '50%',
-                        background: '#0066FF',
+                        background: scrolled ? '#FFFFFF' : '#5552FF',
                       }}
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
@@ -147,15 +152,39 @@ export default function Navbar() {
           </div>
 
           {/* ── Right: Get Quote CTA + Hamburger ─────────── */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: '1rem' }}>
-            {/* Desktop: Get Quote CTA */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: '1.5rem' }}>
             <Link
               to="/enquiry"
-              className="mei-get-quote btn-primary"
-              style={{ padding: '0.5rem 1.25rem', fontSize: '0.875rem', gap: '0.4rem' }}
+              className="mei-get-quote"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                border: scrolled ? '1.5px solid #FFFFFF' : '1.5px solid #5552FF',
+                background: scrolled ? '#FFFFFF' : '#5552FF',
+                color: scrolled ? '#5552FF' : 'white',
+                padding: '0.5rem 1.4rem',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                letterSpacing: '0.04em',
+                textDecoration: 'none',
+                transition: 'all 0.25s ease',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = scrolled ? '#5552FF' : '#FFFFFF';
+                e.currentTarget.style.color = scrolled ? '#FFFFFF' : '#5552FF';
+                e.currentTarget.style.borderColor = scrolled ? '#FFFFFF' : '#5552FF';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = scrolled ? '#FFFFFF' : '#5552FF';
+                e.currentTarget.style.color = scrolled ? '#5552FF' : 'white';
+                e.currentTarget.style.borderColor = scrolled ? '#FFFFFF' : '#5552FF';
+              }}
             >
-              <MessageSquare size={15} /> Get Quote
+              <MessageSquare size={14} /> Get Quote
             </Link>
+
             {/* Mobile Hamburger */}
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -164,15 +193,15 @@ export default function Navbar() {
               aria-expanded={isOpen}
               style={{
                 display: 'none',
-                background: 'none',
-                border: '1px solid #E5E7EB',
+                background: scrolled ? 'rgba(255,255,255,0.1)' : 'rgba(85,82,255,0.08)',
+                border: scrolled ? '1px solid rgba(255,255,255,0.25)' : '1px solid rgba(85,82,255,0.2)',
                 borderRadius: '8px',
                 padding: '0.45rem',
                 cursor: 'pointer',
-                color: '#1A1A1A',
+                color: scrolled ? '#FFFFFF' : '#0F172A',
                 alignItems: 'center',
                 justifyContent: 'center',
-                transition: 'background 0.2s',
+                transition: 'all 0.2s',
               }}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -201,8 +230,9 @@ export default function Navbar() {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: 'easeInOut' }}
               style={{
-                borderTop: '1px solid #F3F4F6',
-                background: 'white',
+                borderTop: '1px solid rgba(255,255,255,0.1)',
+                background: 'rgba(53, 49, 210, 0.97)',
+                backdropFilter: 'blur(20px)',
                 overflow: 'hidden',
               }}
             >
@@ -221,8 +251,8 @@ export default function Navbar() {
                         borderRadius: '8px',
                         fontSize: '0.95rem',
                         fontWeight: active ? 700 : 500,
-                        color: active ? '#0066FF' : '#1A1A1A',
-                        background: active ? '#EFF6FF' : 'transparent',
+                        color: active ? '#FFFFFF' : 'rgba(255,255,255,0.75)',
+                        background: active ? 'rgba(255,255,255,0.12)' : 'transparent',
                         textDecoration: 'none',
                         marginBottom: '0.15rem',
                         transition: 'background 0.15s',
@@ -232,13 +262,11 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
-
-                {/* Mobile: Enquiry CTA */}
-                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid var(--color-gray-100)' }}>
+                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
                   <Link
                     to="/enquiry"
                     onClick={() => setIsOpen(false)}
-                    className="btn-primary"
+                    className="btn-outline"
                     style={{ width: '100%', justifyContent: 'center', padding: '0.75rem 1rem', borderRadius: '10px' }}
                   >
                     <MessageSquare size={16} /> Send Enquiry

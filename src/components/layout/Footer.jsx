@@ -10,12 +10,12 @@ const footerLinks = {
     { label: 'Admin Panel', path: '/admin' },
   ],
   products: [
-    { label: 'Industrial Motors', path: '/#products' },
-    { label: 'Single Phase Motors', path: '/#products' },
-    { label: 'Three Phase Motors', path: '/#products' },
-    { label: 'Submersible Pumps', path: '/#products' },
-    { label: 'Centrifugal Pumps', path: '/#products' },
-    { label: 'Monoblock Pumps', path: '/#products' },
+    { label: 'Industrial Motors', path: '/?category=electric-motors#products' },
+    { label: 'Single Phase Motors', path: '/?category=electric-motors#products' },
+    { label: 'Three Phase Motors', path: '/?category=electric-motors#products' },
+    { label: 'Submersible Pumps', path: '/?category=pumps#products' },
+    { label: 'Centrifugal Pumps', path: '/?category=pumps#products' },
+    { label: 'Monoblock Pumps', path: '/?category=pumps#products' },
   ],
   services: [
     { label: 'Installation', path: '/#services' },
