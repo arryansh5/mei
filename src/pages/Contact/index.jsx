@@ -1,20 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { SectionTitle, Badge } from '../../components/ui/index.jsx';
 
 const contactInfo = [
-  { icon: Phone, label: 'Phone', value: '+91 98111 38502', sub: 'Mon–Sat, 9am–6pm IST', href: 'tel:+919811138502', color: '#0066FF' },
-  { icon: Phone, label: 'Emergency Line', value: '+91 98111 38502', sub: '24/7 Emergency Support', href: 'tel:+919811138502', color: '#EF4444' },
-  { icon: Mail, label: 'Email', value: 'info@mahalaxmielectrical.com', sub: 'Reply within 24 hours', href: 'mailto:info@mahalaxmielectrical.com', color: '#10B981' },
-  { icon: MapPin, label: 'Address', value: 'Industrial Area Phase II, Delhi — 110001', sub: 'Open for visitors Mon–Sat', href: '#map', color: '#F59E0B' },
-];
-
-const businessHours = [
-  { day: 'Monday – Friday', hours: '9:00 AM – 6:00 PM' },
-  { day: 'Saturday', hours: '9:00 AM – 4:00 PM' },
-  { day: 'Sunday', hours: 'Closed (Emergency only)' },
+  { icon: Phone, label: 'Phone', value: '+91 98111 38504', href: 'tel:+919811138504', color: '#0066FF' },
+  { icon: Mail, label: 'Email', value: 'mahalaxmi2872@gmail.com', href: 'mailto:mahalaxmi2872@gmail.com', color: '#10B981' },
+  { icon: MapPin, label: 'Address', value: 'WZ-57C, Basai Dara Pur, Moti Nagar, New Delhi', href: '#map', color: '#F59E0B' },
 ];
 
 export default function Contact({ isSection }) {
@@ -60,9 +53,9 @@ export default function Contact({ isSection }) {
 
             {/* Contact cards */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-              {contactInfo.map(({ icon: Icon, label, value, sub, href, color }) => (
+              {contactInfo.map(({ icon: Icon, label, value, href, color }) => (
                 <a key={label} href={href}
-                  style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', padding: '1rem 1.25rem', background: 'white', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-gray-100)', textDecoration: 'none', transition: 'all 0.25s' }}
+                  style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '1rem 1.25rem', background: 'white', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-gray-100)', textDecoration: 'none', transition: 'all 0.25s' }}
                   onMouseEnter={e => { e.currentTarget.style.boxShadow = `0 4px 20px ${color}22`; e.currentTarget.style.borderColor = color + '44'; }}
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'var(--color-gray-100)'; }}
                 >
@@ -71,35 +64,57 @@ export default function Contact({ isSection }) {
                   </div>
                   <div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-400)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.15rem' }}>{label}</div>
-                    <div style={{ fontWeight: 600, color: 'var(--color-gray-900)', fontSize: '0.9rem', marginBottom: '0.15rem' }}>{value}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--color-gray-400)' }}>{sub}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--color-gray-900)', fontSize: '0.9rem' }}>{value}</div>
                   </div>
                 </a>
               ))}
             </div>
 
-            {/* Business Hours */}
-            <div style={{ background: 'white', borderRadius: 'var(--radius-lg)', padding: '1.5rem', border: '1px solid var(--color-gray-100)', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <Clock size={18} color="var(--color-primary)" />
-                <h3 style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--color-gray-900)' }}>Business Hours</h3>
-              </div>
-              {businessHours.map(({ day, hours }) => (
-                <div key={day} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--color-gray-100)', fontSize: '0.875rem' }}>
-                  <span style={{ color: 'var(--color-gray-600)' }}>{day}</span>
-                  <span style={{ fontWeight: 600, color: 'var(--color-gray-900)' }}>{hours}</span>
+            {/* Justdial Verified Supplier Card */}
+            <div style={{
+              background: '#FFF7ED',
+              borderRadius: 'var(--radius-lg)',
+              padding: '1.25rem 1.5rem',
+              border: '1.5px solid #FFD8A8',
+              marginBottom: '1.25rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              boxShadow: '0 4px 14px rgba(255, 106, 0, 0.08)'
+            }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
+                  <span style={{ background: '#FF6A00', color: 'white', borderRadius: '4px', padding: '0.1rem 0.35rem', fontSize: '0.75rem', fontWeight: 900 }}>jd</span>
+                  <span style={{ fontWeight: 800, fontSize: '0.95rem', color: '#1E293B' }}>Verified on Justdial</span>
                 </div>
-              ))}
-            </div>
+                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Check our customer ratings, reviews & business profile on Justdial</div>
+              </div>
 
-            {/* Social */}
-            <div style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, #003A99 100%)', borderRadius: 'var(--radius-lg)', padding: '1.25rem 1.5rem', color: 'white' }}>
-              <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>Emergency Support</div>
-              <div style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.8)', marginBottom: '0.75rem' }}>Critical breakdowns? Our emergency team responds within 4 hours.</div>
-              <a href="tel:+919811138502" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'white', color: 'var(--color-primary)', padding: '0.6rem 1.25rem', borderRadius: 'var(--radius-full)', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }}>
-                <Phone size={14} /> +91 98111 38502
+              <a
+                href="https://jsdl.in/DT-23ELX96YNLT"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: '#FF6A00',
+                  color: 'white',
+                  padding: '0.6rem 1.1rem',
+                  borderRadius: 'var(--radius-full)',
+                  fontWeight: 700,
+                  fontSize: '0.84rem',
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  boxShadow: '0 4px 12px rgba(255, 106, 0, 0.25)',
+                  transition: 'all 0.2s ease'
+                }}
+                onMouseEnter={e => e.currentTarget.style.background = '#E55F00'}
+                onMouseLeave={e => e.currentTarget.style.background = '#FF6A00'}
+              >
+                View Profile
               </a>
             </div>
+
+
           </motion.div>
 
           {/* Right: Form */}
@@ -127,7 +142,7 @@ export default function Contact({ isSection }) {
                   <FormField label="Company Name" name="company" value={form.company} onChange={handleChange} placeholder="Singh Industries" />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38502" />
+                  <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38504" />
                   <FormField label="Email Address" name="email" type="email" value={form.email} onChange={handleChange} placeholder="rajendra@company.com" />
                 </div>
                 <FormField label="Subject" name="subject" value={form.subject} onChange={handleChange} placeholder="Motor requirement for textile mill" />

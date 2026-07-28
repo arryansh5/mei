@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { SectionTitle } from '../../components/ui/index.jsx';
-import { services, serviceProcess } from '../../data/services';
+import { services } from '../../data/services';
 
 const iconMap = { Tool: Settings2, Shield, Wrench, FileText, Lightbulb, Zap };
 
@@ -72,7 +72,7 @@ export default function Services({ isSection }) {
                   Book a Service <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="tel:+919811138502"
+                  href="tel:+919811138504"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                     background: 'rgba(255,255,255,0.1)', color: 'white',
@@ -186,60 +186,7 @@ export default function Services({ isSection }) {
         </div>
       </section>
 
-      {/* ─── SERVICE PROCESS ───────────────────────────────── */}
-      <section className="section-pad" style={{ background: 'white' }}>
-        <div className="container-custom">
-          <SectionTitle
-            tag="How It Works"
-            title="Our"
-            highlight="Service Process"
-            subtitle="A transparent, six-step process designed to deliver maximum value with minimum downtime for your operations."
-          />
-          <div style={{ position: 'relative' }}>
-            {/* Connecting line */}
-            <div style={{
-              position: 'absolute', top: 28, left: '8.33%', right: '8.33%',
-              height: 2,
-              background: 'linear-gradient(to right, var(--color-primary), transparent)',
-              zIndex: 0,
-            }} className="hide-mobile" />
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1.5rem', position: 'relative', zIndex: 1 }}>
-              {serviceProcess.map((step, i) => (
-                <motion.div
-                  key={step.step}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  style={{ textAlign: 'center' }}
-                >
-                  {/* Step number */}
-                  <div style={{
-                    width: 56, height: 56, borderRadius: '50%',
-                    background: 'linear-gradient(135deg, var(--color-primary) 0%, #00AAFF 100%)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'white', fontWeight: 900, fontSize: '1.15rem',
-                    margin: '0 auto 1.25rem',
-                    boxShadow: '0 4px 16px rgba(0,102,255,0.35)',
-                  }}>
-                    {step.step}
-                  </div>
-                  <h3
-                    className="transition-colors duration-300 text-[var(--color-gray-900)] hover:text-[var(--color-primary)] cursor-pointer"
-                    style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--color-gray-500)', lineHeight: 1.7 }}>
-                    {step.desc}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ─── SERVICES CTA BAND ─────────────────────────────── */}
       <section style={{
@@ -270,7 +217,7 @@ export default function Services({ isSection }) {
                 Book a Service <ArrowRight size={18} />
               </Link>
               <a
-                href="tel:+919811138502"
+                href="tel:+919811138504"
                 className="btn-outline"
                 style={{ padding: '0.9rem 2.25rem', fontSize: '1rem', borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}
               >

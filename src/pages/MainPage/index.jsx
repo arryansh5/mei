@@ -5,10 +5,9 @@ import Home from '../Home';
 import About from '../About';
 import Products from '../Products';
 import Services from '../Services';
-import Blog from '../Blog';
 import Contact from '../Contact';
 
-const sections = ['home', 'products', 'about', 'services', 'blog', 'contact'];
+const sections = ['home', 'products', 'about', 'services', 'contact'];
 
 const seoData = {
   home: {
@@ -30,11 +29,6 @@ const seoData = {
     title: "Services — Installation, Maintenance & Repair",
     description: "MEI offers professional motor and pump installation, preventive maintenance, repair, annual maintenance contracts, and 24/7 emergency support across India.",
     keywords: "motor installation service, pump repair delhi, electrical motor maintenance, AMC contract motors"
-  },
-  blog: {
-    title: "Blog — Motors, Pumps & Industry Insights",
-    description: "Read expert articles on industrial motors, pumps, maintenance tips, energy efficiency, and industry news from Mahalaxmi Electrical Industry.",
-    keywords: "electric motor blog, pump maintenance tips, industrial motor guide, energy efficiency motors india"
   },
   contact: {
     title: "Contact Us",
@@ -158,9 +152,6 @@ export default function MainPage() {
       </div>
       <div id="services" style={{ scrollMarginTop: '80px' }}>
         <Services isSection={true} />
-      </div>
-      <div id="blog" style={{ scrollMarginTop: '80px' }}>
-        <Blog isSection={true} />
       </div>
       <div id="contact" style={{ scrollMarginTop: '80px' }}>
         <Contact isSection={true} />

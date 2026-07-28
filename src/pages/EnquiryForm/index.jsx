@@ -99,7 +99,7 @@ ${form.power ? `*Power:* ${form.power}` : ''}
 *Application:* ${form.application || 'N/A'}
 *Message:* ${form.message}`;
 
-    const waLink = `https://wa.me/919811138502?text=${encodeURIComponent(waText)}`;
+    const waLink = `https://wa.me/919811138504?text=${encodeURIComponent(waText)}`;
     window.open(waLink, '_blank');
 
     setForm({ name: '', company: '', email: '', phone: '', state: '', productInterest: [], serviceRequired: '', quantity: '', power: '', voltage: '', application: '', message: '', file: null });
@@ -159,7 +159,7 @@ ${form.power ? `*Power:* ${form.power}` : ''}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <FormField label="Full Name *" name="name" value={form.name} onChange={handleChange} placeholder="Rajendra Singh" error={errors.name} />
                 <FormField label="Company Name" name="company" value={form.company} onChange={handleChange} placeholder="Singh Industries Pvt Ltd" />
-                <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38502" error={errors.phone} />
+                <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38504" error={errors.phone} />
                 <FormField label="Email Address *" name="email" type="email" value={form.email} onChange={handleChange} placeholder="rajendra@company.com" error={errors.email} />
                 <div style={{ gridColumn: '1 / -1' }}>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>State / Location</label>

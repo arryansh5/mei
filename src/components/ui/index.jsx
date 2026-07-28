@@ -39,7 +39,7 @@ export function SectionTitle({ tag, title, highlight, subtitle, center = true, t
         }}
       >
         {title}{' '}
-        {highlight && <span className="gradient-text">{highlight}</span>}
+        {highlight && <span className={theme === 'dark' ? 'gradient-text-light' : 'gradient-text'}>{highlight}</span>}
       </h2>
       {subtitle && (
         <p style={{

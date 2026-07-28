@@ -6,16 +6,22 @@ const footerLinks = {
     { label: 'About Us', path: '/#about' },
     { label: 'Our Team', path: '/#about' },
     { label: 'Certifications', path: '/#about' },
-    { label: 'Blog', path: '/#blog' },
     { label: 'Admin Panel', path: '/admin' },
   ],
   products: [
     { label: 'Industrial Motors', path: '/industrial-motors' },
     { label: 'Single Phase Motors', path: '/single-phase-motors' },
-    { label: 'Three Phase Motors', path: '/industrial-motors' },
-    { label: 'Submersible Pumps', path: '/?category=pumps#products' },
-    { label: 'Centrifugal Pumps', path: '/?category=pumps#products' },
-    { label: 'Monoblock Pumps', path: '/?category=pumps#products' },
+    { label: 'Three Phase Motors', path: '/three-phase-motors' },
+    { label: 'Flange Mounted Motors', path: '/flange-mounted-motors' },
+    { label: 'Brake Motors', path: '/brake-motors' },
+    { label: 'Elevator Motors', path: '/elevator-motors' },
+    { label: 'Submersible Pumps', path: '/submersible-pumps' },
+    { label: 'Centrifugal Pumps', path: '/centrifugal-pumps' },
+    { label: 'Monoblock Pumps', path: '/monoblock-pumps' },
+    { label: 'Chemical Pumps', path: '/chemical-pumps' },
+    { label: 'Hot Water Pumps', path: '/hot-water-pumps' },
+    { label: 'Sewage Pumps', path: '/sewage-pumps' },
+    { label: 'Industrial Fans', path: '/industrial-fans' },
   ],
   services: [
     { label: 'Installation', path: '/#services' },
@@ -54,16 +60,33 @@ export default function Footer() {
             </p>
             {/* Contact info */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.875rem' }}>
-              <a href="tel:+919811138502" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
-                <Phone size={14} color="var(--color-primary)" /> +91 98111 38502
+              <a href="tel:+919811138504" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
+                <Phone size={14} color="var(--color-primary)" /> +91 98111 38504
               </a>
-              <a href="mailto:info@mahalaxmielectrical.com" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
-                <Mail size={14} color="var(--color-primary)" /> info@mahalaxmielectrical.com
+              <a href="mailto:mahalaxmi2872@gmail.com" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
+                <Mail size={14} color="var(--color-primary)" /> mahalaxmi2872@gmail.com
               </a>
               <span style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                 <MapPin size={14} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: 2 }} />
-                Industrial Area, Delhi — 110001, India
+                WZ-57C, Basai Dara Pur, Moti Nagar, New Delhi
               </span>
+              <a
+                href="https://jsdl.in/DT-23ELX96YNLT"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  color: '#FF6A00',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  textDecoration: 'none',
+                  marginTop: '0.2rem'
+                }}
+              >
+                <span style={{ background: '#FF6A00', color: 'white', borderRadius: '4px', padding: '0.1rem 0.35rem', fontSize: '0.7rem', fontWeight: 900 }}>jd</span> Find us on Justdial
+              </a>
             </div>
             {/* Social */}
             <div style={{ display: 'flex', gap: '0.6rem', marginTop: '1.25rem' }}>

@@ -8,7 +8,6 @@ const navLinks = [
   { path: '/#products', label: 'Products', hash: '#products' },
   { path: '/#about',    label: 'About',    hash: '#about' },
   { path: '/#services', label: 'Services', hash: '#services' },
-  { path: '/#blog',     label: 'Blog',     hash: '#blog' },
   { path: '/#contact',  label: 'Contact',  hash: '#contact' },
 ];
 
@@ -151,10 +150,55 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* ── Right: Get Quote CTA + Hamburger ─────────── */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: '1.5rem' }}>
+          {/* ── Right: Justdial Button + Get Quote CTA + Hamburger ─────────── */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginLeft: '1.5rem' }}>
             <a
-              href={`https://wa.me/919811138502?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
+              href="https://jsdl.in/DT-23ELX96YNLT"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Mahalaxmi Electrical Industry on Justdial"
+              className="mei-justdial-btn"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                background: '#FF6A00',
+                color: '#FFFFFF',
+                padding: '0.5rem 1.1rem',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 700,
+                fontSize: '0.82rem',
+                letterSpacing: '0.03em',
+                textDecoration: 'none',
+                boxShadow: '0 4px 14px rgba(255, 106, 0, 0.28)',
+                transition: 'all 0.25s ease',
+                whiteSpace: 'nowrap'
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.transform = 'translateY(-1px)';
+                e.currentTarget.style.background = '#E55F00';
+                e.currentTarget.style.boxShadow = '0 6px 18px rgba(255, 106, 0, 0.38)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.background = '#FF6A00';
+                e.currentTarget.style.boxShadow = '0 4px 14px rgba(255, 106, 0, 0.28)';
+              }}
+            >
+              <span style={{
+                background: '#FFFFFF',
+                color: '#FF6A00',
+                borderRadius: '4px',
+                padding: '0.1rem 0.35rem',
+                fontSize: '0.72rem',
+                fontWeight: 900,
+                lineHeight: 1
+              }}>jd</span>
+              Justdial
+            </a>
+
+            <a
+              href={`https://wa.me/919811138504?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
               target="_blank"
               rel="noreferrer"
               className="mei-get-quote"
@@ -222,20 +266,19 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ── Mobile Drawer ────────────────────────────────── */}
+        {/* ── Mobile Menu Dropdown ─────────────────────────────── */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              key="mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: 'easeInOut' }}
+              transition={{ duration: 0.22 }}
               style={{
-                borderTop: '1px solid rgba(255,255,255,0.1)',
-                background: 'rgba(53, 49, 210, 0.97)',
-                backdropFilter: 'blur(20px)',
                 overflow: 'hidden',
+                background: '#0F172A',
+                borderTop: '1px solid rgba(255,255,255,0.1)',
+                boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)',
               }}
             >
               <div style={{ padding: '0.75rem 1.5rem 1.25rem' }}>
@@ -264,9 +307,31 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
-                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   <a
-                    href={`https://wa.me/919811138502?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
+                    href="https://jsdl.in/DT-23ELX96YNLT"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                      background: '#FF6A00',
+                      color: 'white',
+                      padding: '0.75rem 1rem',
+                      borderRadius: '10px',
+                      fontWeight: 700,
+                      fontSize: '0.9rem',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span style={{ background: '#FFFFFF', color: '#FF6A00', borderRadius: '4px', padding: '0.1rem 0.35rem', fontSize: '0.75rem', fontWeight: 900 }}>jd</span> Find us on Justdial
+                  </a>
+
+                  <a
+                    href={`https://wa.me/919811138504?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setIsOpen(false)}

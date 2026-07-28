@@ -305,7 +305,7 @@ export default function About({ isSection }) {
                   Three Decades of{' '}
                 </span>
                 <span
-                  className={headingHovered ? '' : 'gradient-text'}
+                  className={headingHovered ? '' : 'gradient-text-light'}
                   style={{
                     color: headingHovered ? '#FFFFFF' : 'transparent',
                     WebkitTextFillColor: headingHovered ? '#FFFFFF' : 'transparent',
