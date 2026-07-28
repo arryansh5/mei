@@ -72,7 +72,7 @@ export default function Services({ isSection }) {
                   Book a Service <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919811138502"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                     background: 'rgba(255,255,255,0.1)', color: 'white',
@@ -270,7 +270,7 @@ export default function Services({ isSection }) {
                 Book a Service <ArrowRight size={18} />
               </Link>
               <a
-                href="tel:+919876543210"
+                href="tel:+919811138502"
                 className="btn-outline"
                 style={{ padding: '0.9rem 2.25rem', fontSize: '1rem', borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}
               >

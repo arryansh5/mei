@@ -153,8 +153,10 @@ export default function Navbar() {
 
           {/* ── Right: Get Quote CTA + Hamburger ─────────── */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginLeft: '1.5rem' }}>
-            <Link
-              to="/enquiry"
+            <a
+              href={`https://wa.me/919811138502?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
+              target="_blank"
+              rel="noreferrer"
               className="mei-get-quote"
               style={{
                 display: 'inline-flex',
@@ -183,7 +185,7 @@ export default function Navbar() {
               }}
             >
               <MessageSquare size={14} /> Get Quote
-            </Link>
+            </a>
 
             {/* Mobile Hamburger */}
             <button
@@ -263,14 +265,16 @@ export default function Navbar() {
                   );
                 })}
                 <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                  <Link
-                    to="/enquiry"
+                  <a
+                    href={`https://wa.me/919811138502?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I would like to get a quote for your products.')}`}
+                    target="_blank"
+                    rel="noreferrer"
                     onClick={() => setIsOpen(false)}
                     className="btn-outline"
-                    style={{ width: '100%', justifyContent: 'center', padding: '0.75rem 1rem', borderRadius: '10px' }}
+                    style={{ width: '100%', justifyContent: 'center', padding: '0.75rem 1rem', borderRadius: '10px', textDecoration: 'none' }}
                   >
                     <MessageSquare size={16} /> Send Enquiry
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>

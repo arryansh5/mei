@@ -5,8 +5,8 @@ import { SEO } from '../../hooks/useSEO';
 import { SectionTitle, Badge } from '../../components/ui/index.jsx';
 
 const contactInfo = [
-  { icon: Phone, label: 'Phone', value: '+91 12345 67890', sub: 'Mon–Sat, 9am–6pm IST', href: 'tel:+911234567890', color: '#0066FF' },
-  { icon: Phone, label: 'Emergency Line', value: '+91 98765 43210', sub: '24/7 Emergency Support', href: 'tel:+919876543210', color: '#EF4444' },
+  { icon: Phone, label: 'Phone', value: '+91 98111 38502', sub: 'Mon–Sat, 9am–6pm IST', href: 'tel:+919811138502', color: '#0066FF' },
+  { icon: Phone, label: 'Emergency Line', value: '+91 98111 38502', sub: '24/7 Emergency Support', href: 'tel:+919811138502', color: '#EF4444' },
   { icon: Mail, label: 'Email', value: 'info@mahalaxmielectrical.com', sub: 'Reply within 24 hours', href: 'mailto:info@mahalaxmielectrical.com', color: '#10B981' },
   { icon: MapPin, label: 'Address', value: 'Industrial Area Phase II, Delhi — 110001', sub: 'Open for visitors Mon–Sat', href: '#map', color: '#F59E0B' },
 ];
@@ -94,10 +94,10 @@ export default function Contact({ isSection }) {
 
             {/* Social */}
             <div style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, #003A99 100%)', borderRadius: 'var(--radius-lg)', padding: '1.25rem 1.5rem', color: 'white' }}>
-              <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>🚨 Emergency Support</div>
+              <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>Emergency Support</div>
               <div style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.8)', marginBottom: '0.75rem' }}>Critical breakdowns? Our emergency team responds within 4 hours.</div>
-              <a href="tel:+919876543210" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'white', color: 'var(--color-primary)', padding: '0.6rem 1.25rem', borderRadius: 'var(--radius-full)', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }}>
-                📞 +91 98765 43210
+              <a href="tel:+919811138502" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'white', color: 'var(--color-primary)', padding: '0.6rem 1.25rem', borderRadius: 'var(--radius-full)', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }}>
+                <Phone size={14} /> +91 98111 38502
               </a>
             </div>
           </motion.div>
@@ -127,7 +127,7 @@ export default function Contact({ isSection }) {
                   <FormField label="Company Name" name="company" value={form.company} onChange={handleChange} placeholder="Singh Industries" />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                  <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
+                  <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38502" />
                   <FormField label="Email Address" name="email" type="email" value={form.email} onChange={handleChange} placeholder="rajendra@company.com" />
                 </div>
                 <FormField label="Subject" name="subject" value={form.subject} onChange={handleChange} placeholder="Motor requirement for textile mill" />

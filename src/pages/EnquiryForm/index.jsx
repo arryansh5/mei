@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Upload, Send, CheckCircle, AlertCircle, X } from 'lucide-react';
+import { Upload, Send, CheckCircle, AlertCircle, X, Check } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { Badge } from '../../components/ui/index.jsx';
 
@@ -82,6 +82,26 @@ export default function EnquiryForm() {
     enquiries.unshift(enquiry);
     localStorage.setItem('mei_enquiries', JSON.stringify(enquiries));
     setStatus('success');
+
+    // Create WhatsApp message body
+    const waText = `Hello Mahalaxmi Electrical Industry,
+
+I have submitted an enquiry with the following details:
+*Name:* ${form.name}
+${form.company ? `*Company:* ${form.company}` : ''}
+*Phone:* ${form.phone}
+*Email:* ${form.email}
+${form.state ? `*Location:* ${form.state}` : ''}
+*Product Interest:* ${form.productInterest.join(', ')}
+${form.serviceRequired ? `*Service:* ${form.serviceRequired}` : ''}
+${form.quantity ? `*Quantity:* ${form.quantity}` : ''}
+${form.power ? `*Power:* ${form.power}` : ''}
+*Application:* ${form.application || 'N/A'}
+*Message:* ${form.message}`;
+
+    const waLink = `https://wa.me/919811138502?text=${encodeURIComponent(waText)}`;
+    window.open(waLink, '_blank');
+
     setForm({ name: '', company: '', email: '', phone: '', state: '', productInterest: [], serviceRequired: '', quantity: '', power: '', voltage: '', application: '', message: '', file: null });
   };
 
@@ -139,7 +159,7 @@ export default function EnquiryForm() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <FormField label="Full Name *" name="name" value={form.name} onChange={handleChange} placeholder="Rajendra Singh" error={errors.name} />
                 <FormField label="Company Name" name="company" value={form.company} onChange={handleChange} placeholder="Singh Industries Pvt Ltd" />
-                <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" error={errors.phone} />
+                <FormField label="Phone Number *" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+91 98111 38502" error={errors.phone} />
                 <FormField label="Email Address *" name="email" type="email" value={form.email} onChange={handleChange} placeholder="rajendra@company.com" error={errors.email} />
                 <div style={{ gridColumn: '1 / -1' }}>
                   <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>State / Location</label>
@@ -169,7 +189,7 @@ export default function EnquiryForm() {
                   }}>
                     <input type="checkbox" checked={form.productInterest.includes(opt)} onChange={() => handleCheckbox('productInterest', opt)} style={{ display: 'none' }} />
                     <span style={{ width: 18, height: 18, borderRadius: '4px', border: `2px solid ${form.productInterest.includes(opt) ? 'var(--color-primary)' : 'var(--color-gray-300)'}`, background: form.productInterest.includes(opt) ? 'var(--color-primary)' : 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      {form.productInterest.includes(opt) && <span style={{ color: 'white', fontSize: '0.7rem', fontWeight: 700 }}>✓</span>}
+                      {form.productInterest.includes(opt) && <Check size={12} color="white" strokeWidth={3} />}
                     </span>
                     {opt}
                   </label>

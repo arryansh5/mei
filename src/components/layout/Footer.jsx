@@ -10,9 +10,9 @@ const footerLinks = {
     { label: 'Admin Panel', path: '/admin' },
   ],
   products: [
-    { label: 'Industrial Motors', path: '/?category=electric-motors#products' },
-    { label: 'Single Phase Motors', path: '/?category=electric-motors#products' },
-    { label: 'Three Phase Motors', path: '/?category=electric-motors#products' },
+    { label: 'Industrial Motors', path: '/industrial-motors' },
+    { label: 'Single Phase Motors', path: '/single-phase-motors' },
+    { label: 'Three Phase Motors', path: '/industrial-motors' },
     { label: 'Submersible Pumps', path: '/?category=pumps#products' },
     { label: 'Centrifugal Pumps', path: '/?category=pumps#products' },
     { label: 'Monoblock Pumps', path: '/?category=pumps#products' },
@@ -54,8 +54,8 @@ export default function Footer() {
             </p>
             {/* Contact info */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.875rem' }}>
-              <a href="tel:+911234567890" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
-                <Phone size={14} color="var(--color-primary)" /> +91 12345 67890
+              <a href="tel:+919811138502" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
+                <Phone size={14} color="var(--color-primary)" /> +91 98111 38502
               </a>
               <a href="mailto:info@mahalaxmielectrical.com" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-400)', transition: 'color 0.2s' }}>
                 <Mail size={14} color="var(--color-primary)" /> info@mahalaxmielectrical.com

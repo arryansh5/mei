@@ -227,3 +227,5 @@ export function Card({ children, style = {}, className = '', onClick }) {
     </motion.div>
   );
 }
+
+export { default as SuitabilityDonutChart } from './SuitabilityDonutChart';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Download, Eye, ChevronLeft, ChevronRight, RefreshCw, X, CheckCircle, Clock, AlertCircle } from 'lucide-react';
+import { Search, Filter, Download, Eye, ChevronLeft, ChevronRight, RefreshCw, X, CheckCircle, Clock, AlertCircle, FileText, Paperclip } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { Modal, Badge } from '../../components/ui/index.jsx';
 
@@ -247,7 +247,7 @@ export default function Admin() {
 
             {paginated.length === 0 && (
               <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--color-gray-400)' }}>
-                <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>📋</div>
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}><FileText size={48} /></div>
                 <p>No enquiries found</p>
               </div>
             )}
@@ -333,7 +333,7 @@ export default function Admin() {
 
             {selected.file && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', background: 'var(--color-primary-light)', padding: '0.75rem 1rem', borderRadius: '8px' }}>
-                <span style={{ fontSize: '1rem' }}>📎</span>
+                <Paperclip size={16} style={{ color: 'var(--color-primary)' }} />
                 <span style={{ color: 'var(--color-primary)', fontWeight: 600, fontSize: '0.875rem' }}>{selected.file}</span>
               </div>
             )}

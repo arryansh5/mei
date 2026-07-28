@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, ChevronDown, ArrowRight, Droplet, Zap, Wrench, Settings, Wind } from 'lucide-react';
+import { Search, X, ChevronDown, ArrowRight, Droplet, Zap, Wrench, Settings, Wind, Camera, MessageSquare, CheckCircle } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 
 const getCategoryIcon = (category) => {
@@ -22,19 +22,239 @@ const getCategoryIcon = (category) => {
 import { SectionTitle, Badge, Modal } from '../../components/ui/index.jsx';
 import { products, productCategories } from '../../data/products';
 
+function ProductCardItem({ product, i, setSelectedProduct, setWhatsappModalProduct }) {
+  const [isHovered, setIsHovered] = React.useState(false);
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.3, delay: i * 0.04 }}
+      className="card"
+      style={{
+        padding: '1.5rem',
+        cursor: 'pointer',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        transition: 'all 0.4s ease',
+        borderColor: isHovered ? 'rgba(85, 82, 255, 0.35)' : 'var(--color-gray-200)',
+        boxShadow: isHovered ? '0 14px 35px rgba(85, 82, 255, 0.12)' : 'var(--shadow-sm)',
+      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onClick={() => {
+        if (product.link) {
+          window.location.href = product.link;
+        } else {
+          setSelectedProduct(product);
+        }
+      }}
+    >
+      <div>
+        {product.image ? (
+          <div 
+            style={{ 
+              height: product.hideSpecs ? '240px' : '180px', 
+              marginBottom: '1rem', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              padding: '0.5rem',
+              position: 'relative',
+            }}
+          >
+            <img 
+              src={product.image} 
+              alt={product.name} 
+              style={{ 
+                maxHeight: '100%', 
+                maxWidth: '100%', 
+                objectFit: 'contain', 
+                transition: 'all 0.45s ease', 
+                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+                filter: isHovered 
+                  ? 'drop-shadow(0 16px 32px rgba(85, 82, 255, 0.25))' 
+                  : 'drop-shadow(0 10px 20px rgba(0, 0, 0, 0.12))',
+              }}
+            />
+            {product.badge && (
+              <div style={{ position: 'absolute', top: '0.2rem', right: '0.2rem' }}>
+                <Badge color={product.badgeColor}>{product.badge}</Badge>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+            <div style={{
+              width: 52, height: 52, borderRadius: '14px',
+              background: 'var(--color-primary-light)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              {getCategoryIcon(product.category)}
+            </div>
+            {product.badge && <Badge color={product.badgeColor}>{product.badge}</Badge>}
+          </div>
+        )}
+
+        <h3
+          className="cursor-pointer"
+          style={{ 
+            fontWeight: 800, 
+            fontSize: product.hideSpecs ? '1.4rem' : '1.05rem', 
+            textAlign: product.hideSpecs ? 'center' : 'left',
+            marginBottom: product.hideSpecs ? '1.5rem' : '0.35rem',
+            color: isHovered ? 'var(--color-primary)' : 'var(--color-gray-900)',
+            textShadow: isHovered ? '0 2px 12px rgba(85, 82, 255, 0.2)' : 'none',
+            transition: 'all 0.4s ease',
+            display: 'block',
+          }}
+        >
+          {product.name}
+        </h3>
+        {!product.hideSpecs && (
+          <>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-gray-500)', marginBottom: '1rem', lineHeight: 1.5 }}>{product.tagline}</p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.25rem' }}>
+              {[
+                { label: 'Power', value: product.power },
+                { label: 'Voltage', value: product.voltage },
+                { label: 'RPM', value: product.rpm },
+                { label: 'Protection', value: product.protection },
+              ].map(({ label, value }) => (
+                <div key={label} style={{ background: 'var(--color-gray-50)', borderRadius: '8px', padding: '0.5rem 0.75rem' }}>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--color-gray-400)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{label}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--color-gray-800)', fontWeight: 600, marginTop: '0.1rem' }}>{value}</div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', gap: '0.65rem', marginTop: product.hideSpecs ? '0.5rem' : '0' }}>
+        {product.link ? (
+          <Link
+            to={product.link}
+            onClick={e => e.stopPropagation()}
+            style={{ 
+              flex: 1.1, 
+              padding: '0.68rem 0.75rem', 
+              borderRadius: 'var(--radius-full)', 
+              background: 'linear-gradient(135deg, var(--color-primary) 0%, #3835D8 100%)', 
+              color: 'white', 
+              fontWeight: 700, 
+              fontSize: '0.825rem', 
+              textDecoration: 'none', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              gap: '0.4rem',
+              boxShadow: isHovered ? '0 6px 20px rgba(85,82,255,0.45)' : '0 4px 14px rgba(85,82,255,0.3)',
+              transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
+              transition: 'all 0.4s ease',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <Camera size={14} />
+            <span>{product.buttonText || 'Explore Photos'}</span>
+            <ArrowRight size={13} />
+          </Link>
+        ) : (
+          <button
+            onClick={e => { e.stopPropagation(); setSelectedProduct(product); }}
+            style={{ 
+              flex: 1, 
+              padding: '0.68rem 0.75rem', 
+              borderRadius: 'var(--radius-full)', 
+              border: '1.5px solid var(--color-primary)', 
+              background: isHovered ? 'var(--color-primary-light)' : 'transparent', 
+              color: 'var(--color-primary)', 
+              fontWeight: 700, 
+              fontSize: '0.825rem', 
+              cursor: 'pointer', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              gap: '0.35rem',
+              transition: 'all 0.4s ease',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <ChevronDown size={14} /> Details
+          </button>
+        )}
+        <button
+          onClick={e => {
+            e.stopPropagation();
+            setWhatsappModalProduct(product);
+          }}
+          style={{ 
+            flex: 0.9, 
+            padding: '0.68rem 0.75rem', 
+            borderRadius: 'var(--radius-full)', 
+            border: isHovered ? '1.5px solid var(--color-primary)' : '1.5px solid rgba(85, 82, 255, 0.25)', 
+            background: isHovered ? 'var(--color-primary)' : 'var(--color-gray-50)', 
+            color: isHovered ? 'white' : 'var(--color-primary-dark)', 
+            fontWeight: 700, 
+            fontSize: '0.825rem', 
+            cursor: 'pointer', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            gap: '0.4rem',
+            boxShadow: isHovered ? '0 6px 18px rgba(85, 82, 255, 0.35)' : '0 2px 8px rgba(0,0,0,0.03)',
+            transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
+            transition: 'all 0.4s ease',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          <MessageSquare size={14} /> Get Quote
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Products({ isSection }) {
   const [activeCategory, setActiveCategory] = React.useState('all');
   const [search, setSearch] = React.useState('');
   const [selectedProduct, setSelectedProduct] = React.useState(null);
-  const location = useLocation();
+  const [whatsappModalProduct, setWhatsappModalProduct] = React.useState(null);
+  const [whatsappForm, setWhatsappForm] = React.useState({
+    name: '',
+    quantity: '1',
+    specs: '',
+    location: '',
+    customMessage: '',
+  });
+  const [whatsappErrors, setWhatsappErrors] = React.useState({});
+  const locationState = useLocation();
 
   React.useEffect(() => {
-    const params = new URLSearchParams(location.search);
+    const params = new URLSearchParams(locationState.search);
     const cat = params.get('category');
     if (cat) {
       setActiveCategory(cat);
     }
-  }, [location.search]);
+  }, [locationState.search]);
+
+  React.useEffect(() => {
+    if (whatsappModalProduct) {
+      setWhatsappForm({
+        name: '',
+        quantity: '1',
+        specs: `Power: ${whatsappModalProduct.power || 'N/A'}, Voltage: ${whatsappModalProduct.voltage || 'N/A'}`,
+        location: '',
+        customMessage: '',
+      });
+      setWhatsappErrors({});
+    }
+  }, [whatsappModalProduct]);
 
   const filtered = React.useMemo(() => {
     return products.filter(p => {
@@ -117,66 +337,13 @@ export default function Products({ isSection }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
             <AnimatePresence>
               {filtered.map((product, i) => (
-                <motion.div
+                <ProductCardItem
                   key={product.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, delay: i * 0.04 }}
-                  className="card"
-                  style={{ padding: '1.5rem', cursor: 'pointer' }}
-                  onClick={() => setSelectedProduct(product)}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                    <div style={{
-                      width: 52, height: 52, borderRadius: '14px',
-                      background: 'var(--color-primary-light)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      {getCategoryIcon(product.category)}
-                    </div>
-                    {product.badge && <Badge color={product.badgeColor}>{product.badge}</Badge>}
-                  </div>
-                  <h3
-                    className="transition-colors duration-300 text-[var(--color-gray-900)] hover:text-[var(--color-primary)] cursor-pointer"
-                    style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.35rem' }}
-                  >
-                    {product.name}
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-gray-500)', marginBottom: '1rem', lineHeight: 1.5 }}>{product.tagline}</p>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                    {[
-                      { label: 'Power', value: product.power },
-                      { label: 'Voltage', value: product.voltage },
-                      { label: 'RPM', value: product.rpm },
-                      { label: 'Protection', value: product.protection },
-                    ].map(({ label, value }) => (
-                      <div key={label} style={{ background: 'var(--color-gray-50)', borderRadius: '8px', padding: '0.5rem 0.75rem' }}>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--color-gray-400)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>{label}</div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--color-gray-800)', fontWeight: 600, marginTop: '0.1rem' }}>{value}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '0.75rem' }}>
-                    <button
-                      onClick={e => { e.stopPropagation(); setSelectedProduct(product); }}
-                      style={{ flex: 1, padding: '0.6rem', borderRadius: '8px', border: '1.5px solid var(--color-primary)', background: 'transparent', color: 'var(--color-primary)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem' }}
-                    >
-                      <ChevronDown size={14} /> Details
-                    </button>
-                    <Link
-                      to="/enquiry"
-                      onClick={e => e.stopPropagation()}
-                      className="btn-primary"
-                      style={{ flex: 1, justifyContent: 'center', fontSize: '0.85rem', padding: '0.6rem' }}
-                    >
-                      Get Quote
-                    </Link>
-                  </div>
-                </motion.div>
+                  product={product}
+                  i={i}
+                  setSelectedProduct={setSelectedProduct}
+                  setWhatsappModalProduct={setWhatsappModalProduct}
+                />
               ))}
             </AnimatePresence>
           </div>
@@ -225,7 +392,7 @@ export default function Products({ isSection }) {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.5rem' }}>
               {selectedProduct.features.map(f => (
                 <div key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', color: 'var(--color-gray-700)' }}>
-                  <span style={{ color: 'var(--color-primary)', fontWeight: 700 }}>✓</span> {f}
+                  <CheckCircle size={15} style={{ color: 'var(--color-primary)', flexShrink: 0 }} /> {f}
                 </div>
               ))}
             </div>
@@ -241,9 +408,17 @@ export default function Products({ isSection }) {
             </div>
 
             <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <Link to="/enquiry" className="btn-primary" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setSelectedProduct(null)}>
+              <button
+                className="btn-primary"
+                style={{ flex: 1, justifyContent: 'center', border: 'none', cursor: 'pointer' }}
+                onClick={() => {
+                  const product = selectedProduct;
+                  setSelectedProduct(null);
+                  setWhatsappModalProduct(product);
+                }}
+              >
                 Request a Quote <ArrowRight size={16} />
-              </Link>
+              </button>
               <button onClick={() => setSelectedProduct(null)} className="btn-outline" style={{ flex: 1, justifyContent: 'center' }}>
                 Close
               </button>
@@ -252,6 +427,166 @@ export default function Products({ isSection }) {
         )}
       </Modal>
 
+      {/* WhatsApp Quote Builder Modal */}
+      <Modal
+        isOpen={!!whatsappModalProduct}
+        onClose={() => setWhatsappModalProduct(null)}
+        title={`WhatsApp Quote Builder — ${whatsappModalProduct?.name}`}
+        maxWidth="550px"
+      >
+        {whatsappModalProduct && (
+          <div>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-gray-500)', marginBottom: '1.25rem' }}>
+              Customize your quote request details. We will format a message for you to send directly via WhatsApp.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+              {/* Full Name */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>
+                  Your Name *
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Rajendra Singh"
+                  value={whatsappForm.name}
+                  onChange={e => {
+                    setWhatsappForm(prev => ({ ...prev, name: e.target.value }));
+                    if (whatsappErrors.name) setWhatsappErrors(prev => ({ ...prev, name: '' }));
+                  }}
+                  style={{
+                    width: '100%', padding: '0.72rem 1rem', borderRadius: 'var(--radius-md)',
+                    border: `1.5px solid ${whatsappErrors.name ? 'var(--color-error)' : 'var(--color-gray-200)'}`,
+                    fontSize: '0.9rem', outline: 'none', fontFamily: 'inherit'
+                  }}
+                />
+                {whatsappErrors.name && (
+                  <p style={{ color: 'var(--color-error)', fontSize: '0.78rem', marginTop: '0.25rem' }}>{whatsappErrors.name}</p>
+                )}
+              </div>
+
+              {/* Location */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>
+                  Your Location (City, State)
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Noida, UP"
+                  value={whatsappForm.location}
+                  onChange={e => setWhatsappForm(prev => ({ ...prev, location: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '0.72rem 1rem', borderRadius: 'var(--radius-md)',
+                    border: '1.5px solid var(--color-gray-200)',
+                    fontSize: '0.9rem', outline: 'none', fontFamily: 'inherit'
+                  }}
+                />
+              </div>
+
+              {/* Quantity */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>
+                  Quantity Required
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. 1 or 2"
+                  value={whatsappForm.quantity}
+                  onChange={e => setWhatsappForm(prev => ({ ...prev, quantity: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '0.72rem 1rem', borderRadius: 'var(--radius-md)',
+                    border: '1.5px solid var(--color-gray-200)',
+                    fontSize: '0.9rem', outline: 'none', fontFamily: 'inherit'
+                  }}
+                />
+              </div>
+
+              {/* Specs */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>
+                  Specifications
+                </label>
+                <input
+                  type="text"
+                  value={whatsappForm.specs}
+                  onChange={e => setWhatsappForm(prev => ({ ...prev, specs: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '0.72rem 1rem', borderRadius: 'var(--radius-md)',
+                    border: '1.5px solid var(--color-gray-200)',
+                    fontSize: '0.9rem', outline: 'none', fontFamily: 'inherit'
+                  }}
+                />
+              </div>
+
+              {/* Custom Message */}
+              <div>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-gray-700)', marginBottom: '0.4rem' }}>
+                  Additional Remarks / Requirements (Optional)
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder="e.g. Please provide the lead time and delivery charges to Delhi NCR."
+                  value={whatsappForm.customMessage}
+                  onChange={e => setWhatsappForm(prev => ({ ...prev, customMessage: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '0.72rem 1rem', borderRadius: 'var(--radius-md)',
+                    border: '1.5px solid var(--color-gray-200)',
+                    fontSize: '0.9rem', outline: 'none', resize: 'vertical', fontFamily: 'inherit'
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <button
+                onClick={() => setWhatsappModalProduct(null)}
+                className="btn-outline"
+                style={{ flex: 1, justifyContent: 'center', cursor: 'pointer' }}
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => {
+                  if (!whatsappForm.name.trim()) {
+                    setWhatsappErrors({ name: 'Name is required' });
+                    return;
+                  }
+                  const message = `Hello Mahalaxmi Electrical Industry,
+
+I would like to request a quote for the following product:
+*Product:* ${whatsappModalProduct.name}
+*From:* ${whatsappForm.name}
+${whatsappForm.location ? `*Location:* ${whatsappForm.location}` : ''}
+*Quantity:* ${whatsappForm.quantity}
+*Specifications:* ${whatsappForm.specs}
+${whatsappForm.customMessage ? `*Additional Remarks:* ${whatsappForm.customMessage}` : ''}`;
+
+                  const link = `https://wa.me/919811138504?text=${encodeURIComponent(message)}`;
+                  window.open(link, '_blank');
+                  setWhatsappModalProduct(null);
+                }}
+                className="btn-primary"
+                style={{
+                  flex: 1,
+                  justifyContent: 'center',
+                  background: '#25D366',
+                  borderColor: '#25D366',
+                  color: 'white',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem'
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = '#20ba56'; e.currentTarget.style.borderColor = '#20ba56'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = '#25D366'; e.currentTarget.style.borderColor = '#25D366'; }}
+              >
+                Send on WhatsApp
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
     </>
   );

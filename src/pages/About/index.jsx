@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle, Award, Calendar, Users, Briefcase } from 'lucide-react';
+import { ArrowRight, CheckCircle, Award, Calendar, Users, Briefcase, Target, Lightbulb, Globe, Scale, TrendingUp } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { SectionTitle, StatCounter, Badge } from '../../components/ui/index.jsx';
 
@@ -190,12 +190,12 @@ const tickerItems = [
 ];
 
 const values = [
-  { icon: '🎯', title: 'Quality First',    desc: 'No product leaves our factory without passing rigorous multi-stage quality tests aligned with BIS and IEC standards.' },
-  { icon: '🤝', title: 'Customer Focus',   desc: 'Every decision starts with asking: how does this benefit our customers? Satisfaction is our primary metric.' },
-  { icon: '💡', title: 'Innovation',       desc: 'Continuously improving our products to meet evolving industry standards and energy efficiency requirements.' },
-  { icon: '🌍', title: 'Sustainability',   desc: 'Committed to IE3 energy-efficient products that reduce carbon footprint across all industries we serve.' },
-  { icon: '⚖️', title: 'Integrity',        desc: 'Transparent pricing, honest communication, and no compromise on promised quality — ever.' },
-  { icon: '🚀', title: 'Growth Mindset',  desc: 'Always learning, evolving, and expanding our capabilities to serve more industries across India.' },
+  { icon: Target, title: 'Quality Assurance',    desc: 'Every motor and pump undergoes multi-stage testing aligned with BIS and IEC standards prior to delivery.' },
+  { icon: Users, title: 'Customer Priority',   desc: 'We prioritize customer requirements with dedicated technical consultation and responsive after-sales support.' },
+  { icon: Lightbulb, title: 'Technical Innovation',       desc: 'Continuously refining motor engineering to meet demanding industrial environments and efficiency standards.' },
+  { icon: Globe, title: 'Energy Efficiency',   desc: 'Committed to supplying IE3 premium efficiency motors that reduce operational energy consumption.' },
+  { icon: Scale, title: 'Integrity & Transparency',        desc: 'Transparent pricing, accurate specifications, and dependable execution on every commercial engagement.' },
+  { icon: TrendingUp, title: 'Continuous Growth',  desc: 'Expanding testing facilities, technical capabilities, and distribution channels to serve clients across India.' },
 ];
 
 
@@ -395,12 +395,20 @@ export default function About({ isSection }) {
                 }}
               >
 
-                  <h3
-                    className="transition-colors duration-300 hover:text-[var(--color-primary)] cursor-pointer"
-                    style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.65rem', color: '#FFFFFF' }}
-                  >
-                    {val.title}
-                  </h3>
+                <div style={{
+                  width: 44, height: 44, borderRadius: '12px',
+                  background: 'rgba(0, 102, 255, 0.12)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  marginBottom: '1.25rem', color: 'var(--color-primary)'
+                }}>
+                  <val.icon size={22} />
+                </div>
+                <h3
+                  className="transition-colors duration-300 hover:text-[var(--color-primary)] cursor-pointer"
+                  style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.65rem', color: '#FFFFFF' }}
+                >
+                  {val.title}
+                </h3>
                 <p style={{ fontSize: '0.875rem', color: 'var(--color-gray-400)', lineHeight: 1.75 }}>
                   {val.desc}
                 </p>
