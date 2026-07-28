@@ -2,23 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SEO } from '../../hooks/useSEO';
 import Home from '../Home';
-import About from '../About';
 import Products from '../Products';
 import Services from '../Services';
 import Contact from '../Contact';
 
-const sections = ['home', 'products', 'about', 'services', 'contact'];
+const sections = ['home', 'products', 'services', 'contact'];
 
 const seoData = {
   home: {
     title: "Industrial Motors & Pumps Manufacturer",
     description: "Mahalaxmi Electrical Industry — Delhi-based manufacturer of industrial motors and pumps. 30+ years of excellence. IE3 efficiency. Pan-India service.",
     keywords: "industrial motors, electric motors, submersible pumps, centrifugal pumps, Delhi, India, electrical manufacturer"
-  },
-  about: {
-    title: "About Us",
-    description: "Learn about Mahalaxmi Electrical Industry — 30+ years of manufacturing excellence in Delhi. Our history, mission, team, and certifications.",
-    keywords: "about mahalaxmi electrical, company history, motor manufacturer delhi, electrical industry india"
   },
   products: {
     title: "Products — Motors & Pumps",
@@ -146,9 +140,6 @@ export default function MainPage() {
       </div>
       <div id="products" style={{ scrollMarginTop: '80px' }}>
         <Products isSection={true} />
-      </div>
-      <div id="about" style={{ scrollMarginTop: '80px' }}>
-        <About isSection={true} />
       </div>
       <div id="services" style={{ scrollMarginTop: '80px' }}>
         <Services isSection={true} />

@@ -6,6 +6,7 @@ import Footer from './components/layout/Footer';
 import { Loader } from './components/ui/index.jsx';
 
 const MainPage = lazy(() => import('./pages/MainPage'));
+const About = lazy(() => import('./pages/About'));
 const SinglePhaseMotors = lazy(() => import('./pages/SinglePhaseMotors'));
 const IndustrialMotors = lazy(() => import('./pages/IndustrialMotors'));
 const ThreePhaseMotors = lazy(() => import('./pages/ThreePhaseMotors'));
@@ -31,7 +32,7 @@ export default function App() {
           <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/" element={<MainPage />} />
-              <Route path="/about" element={<Navigate to="/#about" replace />} />
+              <Route path="/about" element={<About />} />
               <Route path="/products" element={<Navigate to="/#products" replace />} />
               <Route path="/single-phase-motors" element={<SinglePhaseMotors />} />
               <Route path="/industrial-motors" element={<IndustrialMotors />} />

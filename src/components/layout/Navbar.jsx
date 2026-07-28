@@ -6,7 +6,7 @@ import { Menu, X, MessageSquare } from 'lucide-react';
 const navLinks = [
   { path: '/#home',     label: 'Home',     hash: '#home' },
   { path: '/#products', label: 'Products', hash: '#products' },
-  { path: '/#about',    label: 'About',    hash: '#about' },
+  { path: '/about',     label: 'About',    hash: null },
   { path: '/#services', label: 'Services', hash: '#services' },
   { path: '/#contact',  label: 'Contact',  hash: '#contact' },
 ];
@@ -90,7 +90,10 @@ export default function Navbar() {
           >
             {navLinks.map(({ path, label, hash }) => {
               const currentHash = location.hash || '#home';
-              const active = location.pathname === '/' && hash === currentHash;
+              const active =
+                hash === null
+                  ? location.pathname === '/about'
+                  : location.pathname === '/' && hash === currentHash;
               const linkColor = scrolled
                 ? (active ? '#FFFFFF' : 'rgba(255,255,255,0.72)')
                 : (active ? '#5552FF' : '#475569');
@@ -284,7 +287,10 @@ export default function Navbar() {
               <div style={{ padding: '0.75rem 1.5rem 1.25rem' }}>
                 {navLinks.map(({ path, label, hash }) => {
                   const currentHash = location.hash || '#home';
-                  const active = location.pathname === '/' && hash === currentHash;
+                  const active =
+                    hash === null
+                      ? location.pathname === '/about'
+                      : location.pathname === '/' && hash === currentHash;
                   return (
                     <Link
                       key={path}

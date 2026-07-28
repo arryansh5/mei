@@ -3,9 +3,9 @@ import { Zap, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 
 const footerLinks = {
   company: [
-    { label: 'About Us', path: '/#about' },
-    { label: 'Our Team', path: '/#about' },
-    { label: 'Certifications', path: '/#about' },
+    { label: 'About Us', path: '/about' },
+    { label: 'Our Team', path: '/about' },
+    { label: 'Certifications', path: '/about' },
     { label: 'Admin Panel', path: '/admin' },
   ],
   products: [

@@ -182,12 +182,7 @@ function LoopingStatCard({ stats }) {
 
 // ─── Static Data ───────────────────────────────────────────────
 
-const tickerItems = [
-  'Agriculture',
-  'Industry',
-  'Domestic',
-  'Mahalaxmi Electrical Industry',
-];
+
 
 const values = [
   { icon: Target, title: 'Quality Assurance',    desc: 'Every motor and pump undergoes multi-stage testing aligned with BIS and IEC standards prior to delivery.' },
@@ -229,40 +224,7 @@ export default function About({ isSection }) {
         />
       )}
 
-      {/* Marquee ticker strip */}
-      <div style={{
-        width: '100%',
-        background: 'rgba(10, 10, 10, 0.82)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        padding: '0.5rem 0',
-        position: 'relative', overflow: 'hidden',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-        zIndex: 10,
-      }}>
-        <div className="marquee-track" style={{ display: 'flex', alignItems: 'center' }}>
-          {Array(8).fill(tickerItems).flat().map((item, i) => (
-            <React.Fragment key={i}>
-              <span style={{
-                whiteSpace: 'nowrap',
-                color: item === 'Mahalaxmi Electrical Industry' ? '#60A5FA' : 'rgba(255,255,255,0.75)',
-                fontSize: '0.74rem', fontWeight: 600,
-                letterSpacing: '0.05em', padding: '0 2rem',
-              }}>
-                {item}
-              </span>
-              <span style={{
-                color: '#0066FF',
-                fontSize: '0.85rem',
-                fontWeight: 900,
-                userSelect: 'none',
-              }}>
-                •
-              </span>
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
+
 
       {/* ─── OUR STORY ─────────────────────────────────────── */}
       <section className="section-pad" style={{ background: 'transparent', position: 'relative', zIndex: 1 }}>
