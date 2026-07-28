@@ -1,198 +1,282 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  Settings2, Shield, Wrench, FileText, Lightbulb, Zap,
-  ArrowRight, CheckCircle, Phone, ChevronRight
-} from 'lucide-react';
+import { ShoppingCart, Wrench, Package, MessageCircle, ArrowRight } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
-import { SectionTitle } from '../../components/ui/index.jsx';
-import { services } from '../../data/services';
 
-const iconMap = { Tool: Settings2, Shield, Wrench, FileText, Lightbulb, Zap };
+const WA_NUMBER = '919811138504';
+
+const pillars = [
+  {
+    id: 'sales',
+    icon: ShoppingCart,
+    label: 'Sales',
+    heading: 'Buy Motors & Pumps',
+    color: '#0066FF',
+    bgColor: '#EFF6FF',
+    borderColor: '#BFDBFE',
+    description:
+      'We supply a wide range of industrial electric motors and pumps — single phase, three phase, submersible, monoblock, centrifugal, and more. All major brands, all power ratings.',
+    points: [
+      'Single Phase & Three Phase Motors',
+      'Submersible & Monoblock Pumps',
+      'Centrifugal, Chemical & Sewage Pumps',
+      'Industrial Fans & Elevator Motors',
+      'Pan-India delivery available',
+    ],
+    waMessage: 'Hello Mahalaxmi Electrical Industry, I want to buy a motor/pump. Please share the catalog and pricing.',
+    ctaLabel: 'Request a Quote on WhatsApp',
+  },
+  {
+    id: 'service',
+    icon: Wrench,
+    label: 'Service',
+    heading: 'Repair & Maintenance',
+    color: '#059669',
+    bgColor: '#ECFDF5',
+    borderColor: '#A7F3D0',
+    description:
+      'Our trained technicians handle complete motor and pump servicing — from routine maintenance to full rewinding and on-site breakdown repairs across Delhi NCR.',
+    points: [
+      'Motor rewinding & overhauling',
+      'Pump servicing & impeller replacement',
+      'On-site breakdown support',
+      'Annual Maintenance Contracts (AMC)',
+      'Preventive maintenance schedules',
+    ],
+    waMessage: 'Hello Mahalaxmi Electrical Industry, I need a service/repair for my motor or pump. Please help.',
+    ctaLabel: 'Book a Service on WhatsApp',
+  },
+  {
+    id: 'spare',
+    icon: Package,
+    label: 'Spare Parts',
+    heading: 'Genuine Spare Parts',
+    color: '#D97706',
+    bgColor: '#FFFBEB',
+    borderColor: '#FDE68A',
+    description:
+      'We stock original spare parts for all major motor and pump brands — bearings, capacitors, winding wire, impellers, mechanical seals, and more. Quick dispatch available.',
+    points: [
+      'Bearings & capacitors',
+      'Winding wire & insulation kits',
+      'Pump impellers & mechanical seals',
+      'Starter & control panel components',
+      'Same-day dispatch for in-stock items',
+    ],
+    waMessage: 'Hello Mahalaxmi Electrical Industry, I need spare parts. Please help me identify the right part.',
+    ctaLabel: 'Order Spare Parts on WhatsApp',
+  },
+];
 
 export default function Services({ isSection }) {
   return (
     <>
       {!isSection && (
         <SEO
-          title="Services — Installation, Maintenance & Repair"
-          description="MEI offers professional motor and pump installation, preventive maintenance, repair, annual maintenance contracts, and 24/7 emergency support across India."
-          keywords="motor installation service, pump repair delhi, electrical motor maintenance, AMC contract motors"
+          title="Sales, Service & Spare Parts — Mahalaxmi Electrical Industry"
+          description="MEI offers complete motor and pump solutions — new equipment sales, on-site repair & servicing, and genuine spare parts. Contact us on WhatsApp."
+          keywords="motor sales delhi, pump repair service, motor spare parts, electrical motor service india"
         />
       )}
 
-      {/* ─── HERO BAND ─────────────────────────────────────── */}
+      {/* ─── HERO ─────────────────────────────────────────────── */}
       <section style={{
-        background: 'linear-gradient(135deg, #0A0A0A 0%, #0D1B3E 50%, #003A99 100%)',
-        padding: '4.5rem 0',
+        background: 'linear-gradient(135deg, #0A0A0A 0%, #0D1B3E 60%, #003A99 100%)',
+        padding: 'clamp(3rem, 8vw, 5rem) 0',
+        textAlign: 'center',
         position: 'relative',
         overflow: 'hidden',
       }}>
-        {/* Decorative glow */}
         <div style={{
-          position: 'absolute', top: '-20%', right: '-5%',
-          width: '500px', height: '400px',
+          position: 'absolute', top: '-20%', left: '50%', transform: 'translateX(-50%)',
+          width: '700px', height: '400px',
           background: 'radial-gradient(ellipse, rgba(0,102,255,0.25) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
         <div className="container-custom" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '2rem' }}>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-              style={{ maxWidth: '600px' }}
-            >
-              <span style={{
-                display: 'inline-block',
-                background: 'rgba(0,102,255,0.25)', color: '#60A5FA',
-                fontSize: '0.78rem', fontWeight: 700, padding: '0.4rem 1rem',
-                borderRadius: '99px', letterSpacing: '0.08em', textTransform: 'uppercase',
-                marginBottom: '1rem',
-              }}>
-                Lifecycle Support
-              </span>
-              <h1 style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'clamp(2rem, 4.5vw, 3rem)',
-                fontWeight: 900, color: 'white', lineHeight: 1.15,
-                marginBottom: '1rem',
-              }}>
-                Comprehensive Motor &{' '}
-                <span style={{
-                  background: 'linear-gradient(135deg, #60A5FA, #0066FF)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}>Pump Services</span>
-              </h1>
-              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', lineHeight: 1.8, marginBottom: '2rem' }}>
-                From installation to emergency repair — MEI's certified technicians cover every aspect of motor and pump lifecycle management across India.
-              </p>
-              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <Link to="/enquiry" className="btn-primary" style={{ padding: '0.85rem 1.75rem' }}>
-                  Book a Service <ArrowRight size={16} />
-                </Link>
-                <a
-                  href="tel:+919811138504"
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-                    background: 'rgba(255,255,255,0.1)', color: 'white',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    padding: '0.85rem 1.5rem', borderRadius: '99px',
-                    fontWeight: 600, fontSize: '0.95rem', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.18)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
-                >
-                  <Phone size={16} /> Emergency: 24/7
-                </a>
-              </div>
-            </motion.div>
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span style={{
+              display: 'inline-block',
+              background: 'rgba(0,102,255,0.25)', color: '#93C5FD',
+              fontSize: '0.78rem', fontWeight: 700, padding: '0.4rem 1.1rem',
+              borderRadius: '99px', letterSpacing: '0.1em', textTransform: 'uppercase',
+              marginBottom: '1.25rem',
+            }}>
+              Mahalaxmi Electrical Industry
+            </span>
 
-            {/* Service stats */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-              style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}
+            <h1 style={{
+              fontFamily: 'var(--font-heading)',
+              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+              fontWeight: 900, color: 'white', lineHeight: 1.12,
+              marginBottom: '1.1rem',
+            }}>
+              Everything You Need —{' '}
+              <span style={{
+                background: 'linear-gradient(135deg, #60A5FA, #0066FF)',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+              }}>
+                Sales · Service · Spare
+              </span>
+            </h1>
+
+            <p style={{
+              color: 'rgba(255,255,255,0.65)', fontSize: '1.1rem', maxWidth: '560px',
+              margin: '0 auto 2.25rem', lineHeight: 1.8,
+            }}>
+              One trusted partner for buying new equipment, repairing existing machines, and sourcing genuine spare parts.
+            </p>
+
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I need help with my motors/pumps.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.6rem',
+                background: '#25D366', color: 'white',
+                padding: '0.9rem 2rem', borderRadius: '99px',
+                fontWeight: 700, fontSize: '1rem', textDecoration: 'none',
+                boxShadow: '0 8px 24px rgba(37,211,102,0.35)',
+                transition: 'all 0.25s ease',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#1DAE55'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#25D366'; e.currentTarget.style.transform = 'translateY(0)'; }}
             >
-              {[
-                { val: '50+', label: 'Technicians' },
-                { val: '4hr', label: 'Response Time' },
-                { val: '28',  label: 'States Covered' },
-              ].map(({ val, label }) => (
-                <div key={label} style={{
-                  background: 'rgba(255,255,255,0.07)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: '1.5rem 2rem',
-                  textAlign: 'center',
-                }}>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', fontWeight: 900, color: 'white', lineHeight: 1 }}>
-                    {val}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', fontWeight: 500, marginTop: '0.35rem' }}>
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </div>
+              <MessageCircle size={20} fill="white" />
+              Chat with Us on WhatsApp
+            </a>
+          </motion.div>
         </div>
       </section>
 
-      {/* ─── SERVICE CARDS ─────────────────────────────────── */}
-      <section className="section-pad" style={{ background: 'var(--color-gray-50)' }}>
+      {/* ─── 3 PILLARS ────────────────────────────────────────── */}
+      <section style={{ background: '#F8FAFC', padding: 'clamp(3rem, 7vw, 5rem) 0' }}>
         <div className="container-custom">
-          <SectionTitle
-            tag="What We Offer"
-            title="Our Service"
-            highlight="Portfolio"
-            subtitle="Six comprehensive service categories covering every aspect of motor and pump lifecycle management."
-          />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
-            {services.map((service, i) => {
-              const Icon = iconMap[service.icon] || Zap;
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  style={{
-                    background: 'white', borderRadius: 'var(--radius-xl)',
-                    padding: '2rem',
-                    border: '1px solid var(--color-gray-100)',
-                    boxShadow: 'var(--shadow-sm)',
-                    transition: 'all 0.3s ease',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.boxShadow = `0 12px 40px ${service.color}22`;
-                    e.currentTarget.style.borderColor = service.color + '44';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                    e.currentTarget.style.borderColor = 'var(--color-gray-100)';
-                  }}
-                >
+
+          {/* Section label */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            style={{ textAlign: 'center', marginBottom: '3rem' }}
+          >
+            <p style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64748B', marginBottom: '0.6rem' }}>
+              What We Do
+            </p>
+            <h2 style={{
+              fontFamily: 'var(--font-heading)', fontWeight: 900,
+              fontSize: 'clamp(1.75rem, 4vw, 2.6rem)', color: '#0F172A', lineHeight: 1.15,
+            }}>
+              Three ways we can help you
+            </h2>
+          </motion.div>
+
+          {/* Pillar cards */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '1.75rem',
+          }}>
+            {pillars.map(({ id, icon: Icon, label, heading, color, bgColor, borderColor, description, points, waMessage, ctaLabel }, i) => (
+              <motion.div
+                key={id}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.1 }}
+                style={{
+                  background: 'white',
+                  borderRadius: '20px',
+                  border: `1.5px solid ${borderColor}`,
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 24px rgba(0,0,0,0.06)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                {/* Card header */}
+                <div style={{
+                  background: bgColor,
+                  padding: '2rem 2rem 1.5rem',
+                  borderBottom: `1.5px solid ${borderColor}`,
+                }}>
                   <div style={{
-                    width: 56, height: 56, borderRadius: '16px',
-                    background: service.color + '18',
+                    width: 60, height: 60, borderRadius: '16px',
+                    background: color + '20',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    marginBottom: '1.25rem',
+                    marginBottom: '1.1rem',
+                    border: `1.5px solid ${color}30`,
                   }}>
-                    <Icon size={26} color={service.color} />
+                    <Icon size={28} color={color} strokeWidth={2} />
                   </div>
-                  <h3
-                    className="transition-colors duration-300 text-[var(--color-gray-900)] hover:text-[var(--color-primary)] cursor-pointer"
-                    style={{ fontWeight: 800, fontSize: '1.1rem', marginBottom: '0.6rem' }}
-                  >
-                    {service.title}
+
+                  <span style={{
+                    display: 'inline-block',
+                    background: color + '15', color: color,
+                    fontSize: '0.72rem', fontWeight: 800, padding: '0.25rem 0.8rem',
+                    borderRadius: '99px', letterSpacing: '0.1em', textTransform: 'uppercase',
+                    marginBottom: '0.5rem',
+                  }}>
+                    {label}
+                  </span>
+
+                  <h3 style={{
+                    fontFamily: 'var(--font-heading)', fontWeight: 800,
+                    fontSize: '1.4rem', color: '#0F172A', lineHeight: 1.2, margin: 0,
+                  }}>
+                    {heading}
                   </h3>
-                  <p style={{ fontSize: '0.875rem', color: 'var(--color-gray-500)', lineHeight: 1.75, marginBottom: '1.25rem' }}>
-                    {service.desc}
+                </div>
+
+                {/* Card body */}
+                <div style={{ padding: '1.75rem 2rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.8, marginBottom: '1.5rem' }}>
+                    {description}
                   </p>
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                    {service.features.map(f => (
-                      <li key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.85rem', color: 'var(--color-gray-700)' }}>
-                        <CheckCircle size={14} color={service.color} style={{ flexShrink: 0 }} />
-                        {f}
+
+                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '2rem', flex: 1 }}>
+                    {points.map(pt => (
+                      <li key={pt} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', fontSize: '0.875rem', color: '#1E293B' }}>
+                        <span style={{
+                          width: 7, height: 7, borderRadius: '50%',
+                          background: color, flexShrink: 0, marginTop: '0.45rem',
+                        }} />
+                        {pt}
                       </li>
                     ))}
                   </ul>
-                </motion.div>
-              );
-            })}
+
+                  {/* WhatsApp CTA */}
+                  <a
+                    href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.55rem',
+                      background: '#25D366', color: 'white',
+                      padding: '0.85rem 1.25rem', borderRadius: '12px',
+                      fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none',
+                      boxShadow: '0 4px 14px rgba(37,211,102,0.28)',
+                      transition: 'all 0.2s ease',
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.background = '#1DAE55'; e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(37,211,102,0.4)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = '#25D366'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(37,211,102,0.28)'; }}
+                  >
+                    <MessageCircle size={17} fill="white" strokeWidth={0} />
+                    {ctaLabel}
+                  </a>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-
-
-      {/* ─── SERVICES CTA BAND ─────────────────────────────── */}
+      {/* ─── BOTTOM CTA ───────────────────────────────────────── */}
       <section style={{
-        background: '#0A0A0A',
-        padding: '4rem 0',
-        textAlign: 'center',
+        background: '#0A0A0A', padding: '4rem 0', textAlign: 'center',
       }}>
         <div className="container-custom">
           <motion.div
@@ -204,26 +288,32 @@ export default function Services({ isSection }) {
             <h2 style={{
               fontFamily: 'var(--font-heading)',
               fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-              fontWeight: 900, color: 'white',
-              marginBottom: '1rem', lineHeight: 1.2,
+              fontWeight: 900, color: 'white', marginBottom: '0.85rem', lineHeight: 1.2,
             }}>
-              Need a Service or Repair?
+              Not sure what you need?
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.05rem', maxWidth: '480px', margin: '0 auto 2rem', lineHeight: 1.8 }}>
-              Our certified engineers are ready to help. Emergency support available 24/7 across North India.
+            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1.05rem', maxWidth: '480px', margin: '0 auto 2rem', lineHeight: 1.8 }}>
+              Just drop us a WhatsApp message and our team will guide you within minutes.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/enquiry" className="btn-primary" style={{ padding: '0.9rem 2.25rem', fontSize: '1rem' }}>
-                Book a Service <ArrowRight size={18} />
-              </Link>
-              <a
-                href="tel:+919811138504"
-                className="btn-outline"
-                style={{ padding: '0.9rem 2.25rem', fontSize: '1rem', borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}
-              >
-                <Phone size={16} /> Call Emergency Line
-              </a>
-            </div>
+
+            <a
+              href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello Mahalaxmi Electrical Industry, I need some help with motors/pumps.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.6rem',
+                background: '#25D366', color: 'white',
+                padding: '0.95rem 2.25rem', borderRadius: '99px',
+                fontWeight: 700, fontSize: '1rem', textDecoration: 'none',
+                boxShadow: '0 8px 24px rgba(37,211,102,0.3)',
+                transition: 'all 0.25s ease',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#1DAE55'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#25D366'; e.currentTarget.style.transform = 'translateY(0)'; }}
+            >
+              <MessageCircle size={20} fill="white" strokeWidth={0} />
+              WhatsApp Us Now
+            </a>
           </motion.div>
         </div>
       </section>
