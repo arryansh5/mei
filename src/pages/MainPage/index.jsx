@@ -139,8 +139,8 @@ export default function MainPage() {
           width: '100vw',
           height: '100vh',
           objectFit: 'cover',
-          zIndex: -1,
-          opacity: 0.28,
+          zIndex: 0,
+          opacity: 0.45,
           pointerEvents: 'none',
         }}
       >
@@ -148,17 +148,19 @@ export default function MainPage() {
         Your browser does not support the video tag.
       </video>
 
-      <div id="home" style={{ scrollMarginTop: '0px' }}>
-        <Home isSection={true} />
-      </div>
-      <div id="products" style={{ scrollMarginTop: '80px' }}>
-        <Products isSection={true} />
-      </div>
-      <div id="services" style={{ scrollMarginTop: '80px' }}>
-        <Services isSection={true} />
-      </div>
-      <div id="contact" style={{ scrollMarginTop: '80px' }}>
-        <Contact isSection={true} />
+      <div style={{ position: 'relative', zIndex: 1, width: '100%' }}>
+        <div id="home" style={{ scrollMarginTop: '0px' }}>
+          <Home isSection={true} />
+        </div>
+        <div id="products" style={{ scrollMarginTop: '80px' }}>
+          <Products isSection={true} />
+        </div>
+        <div id="services" style={{ scrollMarginTop: '80px' }}>
+          <Services isSection={true} />
+        </div>
+        <div id="contact" style={{ scrollMarginTop: '80px' }}>
+          <Contact isSection={true} />
+        </div>
       </div>
     </div>
   );
