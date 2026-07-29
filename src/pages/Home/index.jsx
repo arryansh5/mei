@@ -543,7 +543,7 @@ export default function Home({ isSection }) {
       {/* ─── NEW HERO ───────────────────────────────────────────── */}
       <section 
         style={{
-          background: '#FFFFFF',
+          background: 'transparent',
           height: '100vh',
           display: 'flex',
           alignItems: 'stretch',
@@ -931,11 +931,10 @@ export default function Home({ isSection }) {
       <section
         id="services-overview"
         style={{
-          background: '#FFFFFF',
+          background: 'transparent',
           padding: '5rem 0 0 0',
           position: 'relative',
           overflow: 'hidden',
-          borderBottom: '1px solid #F3F4F6'
         }}
       >
         <div

@@ -105,6 +105,18 @@ export default function MainPage() {
     };
   }, [location.hash, navigate]);
 
+  const videoRef = useRef(null);
+
+  // Force autoplay video on mount (helps bypass strict mobile/browser autoplay restrictions)
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = true;
+      videoRef.current.play().catch((err) => {
+        console.warn("Autoplay error:", err);
+      });
+    }
+  }, []);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', width: '100%', position: 'relative' }}>
       <SEO
@@ -115,6 +127,7 @@ export default function MainPage() {
       
       {/* Fixed Full Page Background Video */}
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted
@@ -127,7 +140,7 @@ export default function MainPage() {
           height: '100vh',
           objectFit: 'cover',
           zIndex: -1,
-          opacity: 0.16,
+          opacity: 0.28,
           pointerEvents: 'none',
         }}
       >
