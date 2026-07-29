@@ -553,18 +553,6 @@ export default function Home({ isSection }) {
           paddingTop: '68px',
         }}
       >
-        {/* Animated grid background */}
-        <div style={{ position: 'absolute', inset: 0, opacity: 0.8, pointerEvents: 'none', mixBlendMode: 'multiply' }}>
-          <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
-            <defs>
-              <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#F1F5F9" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hero-grid)" />
-          </svg>
-        </div>
-
         {/* Ambient lighting blobs */}
         <div style={{
           position: 'absolute', top: '10%', left: '15%',
