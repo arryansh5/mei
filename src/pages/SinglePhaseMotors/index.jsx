@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { 
   Zap, CheckCircle2, ShieldCheck, ArrowRight, Phone, MessageSquare, 
   Layers, MapPin, Sparkles, Building2, Image as ImageIcon, Sliders, 
-  HelpCircle, ChevronRight, ChevronDown, ChevronUp, X, ExternalLink, Award, Cpu, Flame, Wind, Droplet, Info, PieChart, Video, Play
+  HelpCircle, ChevronRight, ChevronLeft, ChevronDown, ChevronUp, X, ExternalLink, Award, Cpu, Flame, Wind, Droplet, Info, PieChart, Video, Play
 } from 'lucide-react';
 import { SEO } from '../../hooks/useSEO';
 import { SectionTitle, Badge, Modal, SuitabilityDonutChart } from '../../components/ui/index.jsx';
@@ -36,6 +36,34 @@ export default function SinglePhaseMotors() {
     notes: ''
   });
   const [whatsappErrors, setWhatsappErrors] = useState({});
+
+  // Keyboard navigation for Photo Viewer Lightbox
+  React.useEffect(() => {
+    if (!selectedPhoto) return;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+      if (e.key === 'ArrowLeft') {
+        setSelectedPhoto(prev => {
+          if (!prev) return null;
+          const idx = singlePhasePhotos.findIndex(p => p.id === prev.id);
+          return singlePhasePhotos[(idx - 1 + singlePhasePhotos.length) % singlePhasePhotos.length];
+        });
+      }
+      if (e.key === 'ArrowRight') {
+        setSelectedPhoto(prev => {
+          if (!prev) return null;
+          const idx = singlePhasePhotos.findIndex(p => p.id === prev.id);
+          return singlePhasePhotos[(idx + 1) % singlePhasePhotos.length];
+        });
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedPhoto]);
 
   const handleOpenQuoteModal = (brandName = 'Single Phase Motor') => {
     setSelectedBrandForQuote(brandName);
@@ -729,45 +757,228 @@ ${whatsappForm.notes ? `*Requirements/Notes:* ${whatsappForm.notes}` : ''}`;
         </div>
       </section>
 
-      {/* ─── PHOTO LIGHTBOX MODAL ───────────────────────────────────── */}
-      <Modal
-        isOpen={!!selectedPhoto}
-        onClose={() => setSelectedPhoto(null)}
-        title={selectedPhoto?.title}
-        maxWidth="750px"
-      >
+      {/* ─── CLEAN FULL-SCREEN PHOTO VIEWER LIGHTBOX ───────────────────── */}
+      <AnimatePresence>
         {selectedPhoto && (
-          <div>
-            <div style={{ background: '#F8FAFC', borderRadius: '12px', padding: '1.5rem', textAlign: 'center', marginBottom: '1.25rem' }}>
-              <img
-                src={selectedPhoto.image}
-                alt={selectedPhoto.title}
-                style={{ maxHeight: '380px', maxWidth: '100%', objectFit: 'contain', filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.15))' }}
-              />
-            </div>
-            <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-gray-900)', marginBottom: '0.4rem' }}>
-              {selectedPhoto.subtitle}
-            </h4>
-            <p style={{ fontSize: '0.9rem', color: 'var(--color-gray-600)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              {selectedPhoto.description}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-              {selectedPhoto.callouts.map((tag, idx) => (
-                <span key={idx} style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary)', fontWeight: 600, padding: '0.35rem 0.85rem', borderRadius: '50px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={13} /> {tag}
-                </span>
-              ))}
-            </div>
-            <button
-              onClick={() => handleOpenQuoteModal(selectedPhoto.title)}
-              className="btn-primary"
-              style={{ width: '100%', justifyContent: 'center', padding: '0.8rem', border: 'none', cursor: 'pointer' }}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setSelectedPhoto(null)}
+            style={{
+              position: 'fixed',
+              top: 0, left: 0, right: 0, bottom: 0,
+              zIndex: 99999,
+              backgroundColor: 'rgba(15, 23, 42, 0.65)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              display: 'grid',
+              gridTemplateRows: 'auto 1fr auto',
+              padding: '1.25rem 1.5rem',
+              boxSizing: 'border-box',
+              userSelect: 'none'
+            }}
+          >
+            {/* Lightbox Top Header */}
+            <div
+              onClick={e => e.stopPropagation()}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                width: '100%',
+                maxWidth: '1300px',
+                margin: '0 auto',
+                color: '#FFFFFF',
+                paddingBottom: '0.75rem'
+              }}
             >
-              Inquire About This Motor Model <ArrowRight size={16} />
-            </button>
-          </div>
+              <div style={{
+                background: 'rgba(255, 255, 255, 0.12)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                padding: '0.35rem 0.85rem',
+                borderRadius: '50px',
+                fontSize: '0.82rem',
+                color: '#F1F5F9',
+                fontWeight: 600
+              }}>
+                Photo {singlePhasePhotos.findIndex(p => p.id === selectedPhoto.id) + 1} of {singlePhasePhotos.length}
+              </div>
+
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedPhoto(null)}
+                title="Close Viewer (Esc)"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  padding: '0.5rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justify: 'center',
+                  cursor: 'pointer',
+                  transition: 'transform 0.2s ease, opacity 0.2s ease',
+                  opacity: 0.85,
+                  flexShrink: 0
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.opacity = '1';
+                  e.currentTarget.style.transform = 'scale(1.15)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.opacity = '0.85';
+                  e.currentTarget.style.transform = 'scale(1)';
+                }}
+              >
+                <X size={28} />
+              </button>
+            </div>
+
+            {/* Lightbox Center Image & Controls Grid */}
+            <div
+              onClick={e => e.stopPropagation()}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '60px 1fr 60px',
+                alignItems: 'center',
+                justifyItems: 'center',
+                width: '100%',
+                maxWidth: '1300px',
+                height: '100%',
+                margin: '0 auto',
+                gap: '1rem',
+                overflow: 'hidden'
+              }}
+            >
+              {/* Previous Arrow Button */}
+              <button
+                onClick={() => {
+                  const idx = singlePhasePhotos.findIndex(p => p.id === selectedPhoto.id);
+                  const prevIdx = (idx - 1 + singlePhasePhotos.length) % singlePhasePhotos.length;
+                  setSelectedPhoto(singlePhasePhotos[prevIdx]);
+                }}
+                title="Previous Photo (Left Arrow)"
+                style={{
+                  width: '52px',
+                  height: '52px',
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justify: 'center',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  backdropFilter: 'blur(6px)',
+                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3)'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.35)';
+                  e.currentTarget.style.transform = 'scale(1.1)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                  e.currentTarget.style.transform = 'scale(1)';
+                }}
+              >
+                <ChevronLeft size={32} />
+              </button>
+
+              {/* Centered Image Container */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', overflow: 'hidden' }}>
+                <motion.img
+                  key={selectedPhoto.id}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.2 }}
+                  src={selectedPhoto.image}
+                  alt={selectedPhoto.title}
+                  style={{
+                    maxHeight: 'calc(78vh - 40px)',
+                    maxWidth: '100%',
+                    objectFit: 'contain',
+                    borderRadius: '16px',
+                    boxShadow: '0 25px 60px rgba(0, 0, 0, 0.5)',
+                    border: '1px solid rgba(255, 255, 255, 0.12)'
+                  }}
+                />
+              </div>
+
+              {/* Next Arrow Button */}
+              <button
+                onClick={() => {
+                  const idx = singlePhasePhotos.findIndex(p => p.id === selectedPhoto.id);
+                  const nextIdx = (idx + 1) % singlePhasePhotos.length;
+                  setSelectedPhoto(singlePhasePhotos[nextIdx]);
+                }}
+                title="Next Photo (Right Arrow)"
+                style={{
+                  width: '52px',
+                  height: '52px',
+                  borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justify: 'center',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  backdropFilter: 'blur(6px)',
+                  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.3)'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.35)';
+                  e.currentTarget.style.transform = 'scale(1.1)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                  e.currentTarget.style.transform = 'scale(1)';
+                }}
+              >
+                <ChevronRight size={32} />
+              </button>
+            </div>
+
+            {/* Lightbox Footer Thumbnail Dots Indicator */}
+            <div
+              onClick={e => e.stopPropagation()}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justify: 'center',
+                gap: '0.5rem',
+                width: '100%',
+                paddingTop: '0.5rem'
+              }}
+            >
+              {singlePhasePhotos.map((photo) => {
+                const isActive = photo.id === selectedPhoto.id;
+                return (
+                  <div
+                    key={photo.id}
+                    onClick={() => setSelectedPhoto(photo)}
+                    style={{
+                      width: isActive ? '24px' : '8px',
+                      height: '8px',
+                      borderRadius: '50px',
+                      background: isActive ? '#38BDF8' : 'rgba(255, 255, 255, 0.3)',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease'
+                    }}
+                    title={photo.title}
+                  />
+                );
+              })}
+            </div>
+          </motion.div>
         )}
-      </Modal>
+      </AnimatePresence>
 
       {/* ─── WHATSAPP QUOTE MODAL ────────────────────────────────────── */}
       <Modal

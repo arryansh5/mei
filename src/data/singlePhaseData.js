@@ -64,11 +64,11 @@ export const singlePhasePhotos = [
   },
   {
     id: 3,
-    title: 'Bharat Bijlee Single Phase Motor — OK Tested',
+    title: 'Single Phase Electric Motor — OK Tested',
     subtitle: 'QC Stamped & OK Tested Single Phase Motor with Top Junction Box',
     image: '/Single phase motors/3.jpeg',
-    category: 'Brand Showcase',
-    description: 'Bharat Bijlee branded single phase motor with "OK Tested" quality stamp on the top junction box. Features rated nameplate, capacitor housing, heavy foot mount, and rear fan guard for continuous duty operation.',
+    category: 'Motor Inspection',
+    description: 'Heavy duty single phase motor with "OK Tested" quality stamp on the top junction box. Features rated nameplate, capacitor housing, heavy foot mount, and rear fan guard for continuous duty operation.',
     callouts: ['OK Tested QC Stamp', 'Rated Nameplate Visible', 'Heavy Duty Foot Mount', 'Rear Fan Guard']
   },
   {
