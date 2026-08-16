@@ -46,11 +46,11 @@ export const singlePhaseMotorBrands = [
 export const singlePhasePhotos = [
   {
     id: 1,
-    title: 'Single Phase Heavy Duty Green Motor (Front Inspection)',
+    title: 'Single Phase Heavy Duty Blue Motor (Front Inspection)',
     subtitle: 'High Torque Cast Iron 1-Phase Motor with Top Eye Bolt & IP55 Enclosure',
     image: '/Single phase motors/1.jpeg',
     category: 'Full Motor Assembly',
-    description: 'Featuring heavy-duty green painted cast iron casing, deep heat dissipating cooling fins, side junction box with capacitor, top lifting eye bolt, and keyway steel drive shaft.',
+    description: 'Featuring heavy-duty blue painted cast iron casing, deep heat dissipating cooling fins, side junction box with capacitor, top lifting eye bolt, and keyway steel drive shaft.',
     callouts: ['Robust Cast Iron Shell', 'IP55 Water & Dust Protection', 'Dual Capacitor Box', 'Dynamic Balanced Rotor']
   },
   {
@@ -64,39 +64,66 @@ export const singlePhasePhotos = [
   },
   {
     id: 3,
-    title: 'Terminal Box & Capacitor Housing Architecture',
-    subtitle: 'Dual Capacitor Wiring & Heavy Duty Copper Winding Connections',
+    title: 'Bharat Bijlee Single Phase Motor — OK Tested',
+    subtitle: 'QC Stamped & OK Tested Single Phase Motor with Top Junction Box',
     image: '/Single phase motors/3.jpeg',
-    category: 'Internal Architecture',
-    description: 'Detailed view of the top-mounted capacitor enclosure housing starting & running capacitors, along with brass studs and copper winding lead connectors for quick wiring.',
-    callouts: ['Start & Run Capacitors', 'Thermal Cutout Sensor', 'Flame Retardant Block', 'Sealed Rubber Gaskets']
+    category: 'Brand Showcase',
+    description: 'Bharat Bijlee branded single phase motor with "OK Tested" quality stamp on the top junction box. Features rated nameplate, capacitor housing, heavy foot mount, and rear fan guard for continuous duty operation.',
+    callouts: ['OK Tested QC Stamp', 'Rated Nameplate Visible', 'Heavy Duty Foot Mount', 'Rear Fan Guard']
   },
   {
     id: 4,
     title: 'Cast Iron Cooling Fins & Heat Dissipation Enclosure',
-    subtitle: 'TEFC (Totally Enclosed Fan Cooled) Heavy-Duty Design',
+    subtitle: 'TEFC (Totally Enclosed Fan Cooled) Heavy-Duty Design — Front Flange View',
     image: '/Single phase motors/4.jpeg',
     category: 'Thermal System',
-    description: 'Aerodynamic cooling fin geometry paired with external rear cooling fan to ensure cool continuous operation under 100% duty cycles.',
+    description: 'Front flange view showing aerodynamic cooling fin geometry, top eye bolt for lifting, and side capacitor mount. Designed for cool continuous operation under 100% duty cycles.',
     callouts: ['TEFC External Fan', 'High Area Cooling Fins', 'IP55 Sealed Housing', 'Class F Temp Rated']
   },
   {
     id: 5,
-    title: 'Monoblock Water Pump & Single Phase Motor Assembly',
-    subtitle: 'Direct Coupled Centrifugal Pump Set for Agricultural & Domestic Lifting',
+    title: 'Rear Fan Cover & Cooling Vent View',
+    subtitle: 'TEFC Rear Fan Guard with Eye Bolt & Capacitor Assembly',
     image: '/Single phase motors/5.jpeg',
-    category: 'Real-world Application',
-    description: 'Single phase electric motor coupled with a high discharge centrifugal water pump inside a modern pump room, demonstrating smooth continuous operation.',
-    callouts: ['Direct Centrifugal Coupling', 'Vibration Isolator Base', 'Zero Leakage Mechanical Seal', 'Silent Operation (<65dB)']
+    category: 'Rear Profile',
+    description: 'Rear view of the motor showing the fan cover ventilation slots, top lifting eye bolt for safe handling, and side-mounted capacitor housing. Designed for maximum airflow and safe operation.',
+    callouts: ['Rear Fan Ventilation', 'Top Eye Bolt Lifting', 'Capacitor Side Mount', 'Heavy Cast Iron Frame']
   },
   {
     id: 6,
-    title: 'High Efficiency 1-Phase Motor Side Profile',
+    title: 'High Efficiency 1-Phase Motor — Side Profile with Nameplate',
     subtitle: 'Cast Iron Heavy Duty Motor for Workshop Compressors & Machinery',
     image: '/Single phase motors/6.jpeg',
     category: 'Side Profile',
-    description: 'Heavy duty motor assembly showing sturdy mounting feet, grounding terminal, and durable green industrial polyurethane enamel coat.',
-    callouts: ['Solid Foot Mounting', 'Grounding Terminal Bolt', 'Anti-corrosion Enamel', '100% Copper Windings']
+    description: 'Heavy duty motor assembly showing sturdy mounting feet, specification nameplate, capacitor housing, and durable blue industrial polyurethane enamel coat.',
+    callouts: ['Solid Foot Mounting', 'Spec Nameplate Visible', 'Anti-corrosion Enamel', '100% Copper Windings']
+  },
+  {
+    id: 7,
+    title: 'Single Phase Motor – 3D Technical Render',
+    subtitle: 'Precision-Rendered Cast Iron Frame with Top Capacitor & Keyway Shaft',
+    image: '/Single phase motors/7.jpeg',
+    category: '3D Technical View',
+    description: 'Technical 3D render showing the full motor assembly — top-mounted capacitor cylinder, ribbed cast iron body, front flange with bearing housing, and precision-ground copper drive shaft.',
+    callouts: ['Top Capacitor Mount', 'Ribbed Cast Iron Body', 'Front Flange Bearing', 'Precision Ground Shaft']
+  },
+  {
+    id: 8,
+    title: 'Ready-to-Dispatch Stock — Motors in Transit Wrap',
+    subtitle: 'Factory-Wrapped Single Phase Motors Ready for Bulk Delivery',
+    image: '/Single phase motors/8.jpeg',
+    category: 'Stock & Inventory',
+    description: 'Multiple single phase motors shown in protective plastic transit wrap — ready for bulk dispatch. Demonstrates ready stock availability across HP ratings for immediate delivery.',
+    callouts: ['Ready Stock Available', 'Protective Transit Wrap', 'Multiple HP Ratings', 'Bulk Dispatch Ready']
+  },
+  {
+    id: 9,
+    title: 'Single Phase Motors — Bulk Stock in Red Finish',
+    subtitle: 'Multiple Units Ready for Agricultural & Industrial Deployment',
+    image: '/Single phase motors/9.jpeg',
+    category: 'Stock & Inventory',
+    description: 'Multiple single phase motors in vibrant red industrial finish stacked for bulk orders. Each unit features the top eye bolt for safe lifting, rear fan cover, and precision machined steel shaft for immediate installation.',
+    callouts: ['Bulk Quantity Available', 'Top Eye Bolt Lifting', 'Rear Fan Guard', 'Precision Steel Shaft']
   }
 ];
 
